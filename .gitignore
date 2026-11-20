@@ -6,3 +6,6 @@
 # CodeGraph index (local; rebuild with `codegraph init`)
 .codegraph/
 .opencode/skills/
+
+# rsk skill links (generated)
+.opencode/
