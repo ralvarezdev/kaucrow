@@ -8,11 +8,11 @@ a pull request and is read before it is merged. Content rules live in `README.md
 
 ## Commands (repo root, needs Node 22 + pnpm)
 
-- Setup: `task frontend:install` (pnpm, frozen lockfile)
-- Dev: `task frontend:dev`; production build locally: `task frontend:preview`
+- Setup: `task web:install` (pnpm, frozen lockfile)
+- Dev: `task web:dev`; production build locally: `task web:preview`
 - Gate: `task check` (Biome lint, typecheck, Vitest); `task ci` adds the build
-- Individually: `task lint:frontend`, `task typecheck:frontend`,
-  `task test:frontend`, `task coverage:frontend`; `task fmt:fix` applies Biome fixes
+- Individually: `task web:lint`, `task web:typecheck`,
+  `task web:test`, `task coverage:frontend`; `task fmt:fix` applies Biome fixes
 - Deploy: `task deploy` — runs `ci`, then deploys `web/dist` as the Cloudflare Worker
   `kaucrow` (`web/wrangler.jsonc`; needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in `.env`,
   see `.env.example`). the hostname is `SITE_HOST` in `.env` (no `routes` in the config); unset deploys on workers.dev only, so set it only once the Pages custom domain is moved (README, Deploy)

@@ -243,7 +243,7 @@ pnpm dev
 Con [Task](https://taskfile.dev) instalado, desde la raíz del repositorio:
 
 ```sh
-task frontend:dev     # servidor de desarrollo
+task web:dev           # servidor de desarrollo
 task check            # lint, tipos y pruebas
 task ci               # check más un build de producción
 ```

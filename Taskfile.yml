@@ -10,11 +10,11 @@ tasks:
       - task --list
 
   dev:
-    desc: Start the Vite dev server (alias of frontend:dev)
+    desc: Start the Vite dev server (alias of web:dev)
     cmds:
-      - task: frontend:dev
+      - task: web:dev
 
-  frontend:install:
+  web:install:
     desc: Install web dependencies
     dir: web
     sources:
@@ -23,88 +23,121 @@ tasks:
     cmds:
       - pnpm install --frozen-lockfile
 
-  frontend:dev:
+  web:dev:
     desc: Start the Vite dev server
     dir: web
-    deps: [frontend:install]
+    deps: [web:install]
     cmds:
       - pnpm dev
 
   proposals:cosmos:
     desc: Serve the Cosmos proposal prototype (mockups/cosmos-preview) at http://localhost:5199
     dir: web
-    deps: [frontend:install]
+    deps: [web:install]
     cmds:
       - pnpm exec vite --config ../mockups/cosmos-preview/vite.config.mjs
 
-  frontend:build:
+  web:build:
     desc: Typecheck and build the web app
     dir: web
-    deps: [frontend:install]
+    deps: [web:install]
     cmds:
       - pnpm build
 
-  frontend:preview:
+  web:preview:
     desc: Serve the production build locally
     dir: web
-    deps: [frontend:build]
+    deps: [web:build]
     cmds:
       - pnpm preview
 
-  test:frontend:
+  web:test:
     desc: Run web unit and component tests
     dir: web
-    deps: [frontend:install]
+    deps: [web:install]
     cmds:
       - pnpm test
 
-  test:frontend:watch:
+  web:test:watch:
     desc: Run web tests in watch mode
     dir: web
-    deps: [frontend:install]
+    deps: [web:install]
     cmds:
       - pnpm test:watch
 
   coverage:frontend:
     desc: Run web tests with a coverage report
     dir: web
-    deps: [frontend:install]
+    deps: [web:install]
     cmds:
       - pnpm coverage
 
-  lint:frontend:
+  web:lint:
     desc: Lint and check formatting with Biome
     dir: web
-    deps: [frontend:install]
+    deps: [web:install]
     cmds:
       - pnpm lint
 
   fmt:fix:
     desc: Apply Biome formatting and safe fixes
     dir: web
-    deps: [frontend:install]
+    deps: [web:install]
     cmds:
       - pnpm exec biome check --write .
 
-  typecheck:frontend:
+  web:typecheck:
     desc: Typecheck the web app
     dir: web
-    deps: [frontend:install]
+    deps: [web:install]
     cmds:
       - pnpm typecheck
+
+  # Deprecated aliases, kept one cycle.
+  test:frontend:watch:
+    desc: "Deprecated - use web:test:watch"
+    cmds: [{task: web:test:watch}]
+
+  frontend:build:
+    desc: "Deprecated - use web:build"
+    cmds: [{task: web:build}]
+
+  frontend:dev:
+    desc: "Deprecated - use web:dev"
+    cmds: [{task: web:dev}]
+
+  frontend:install:
+    desc: "Deprecated - use web:install"
+    cmds: [{task: web:install}]
+
+  frontend:preview:
+    desc: "Deprecated - use web:preview"
+    cmds: [{task: web:preview}]
+
+  lint:frontend:
+    desc: "Deprecated - use web:lint"
+    cmds: [{task: web:lint}]
+
+  test:frontend:
+    desc: "Deprecated - use web:test"
+    cmds: [{task: web:test}]
+
+  typecheck:frontend:
+    desc: "Deprecated - use web:typecheck"
+    cmds: [{task: web:typecheck}]
 
   check:
     desc: Pre-commit gate (lint, typecheck, tests)
     cmds:
-      - task: lint:frontend
-      - task: typecheck:frontend
-      - task: test:frontend
+      - task: web:lint
+      - task: web:typecheck
+      - task: web:test
 
   ci:
     desc: CI gate (check plus production build)
     cmds:
       - task: check
-      - task: frontend:build
+      - task: web:build
 
   deploy:
     desc: Run the CI gate, then deploy web/dist as the Cloudflare Worker `kaucrow` on $SITE_HOST, or workers.dev when unset (static assets; needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID)

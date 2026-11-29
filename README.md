@@ -240,7 +240,7 @@ pnpm dev
 With [Task](https://taskfile.dev) installed, from the repository root:
 
 ```sh
-task frontend:dev     # dev server
+task web:dev           # dev server
 task check            # lint, typecheck, tests
 task ci               # check plus a production build
 ```
