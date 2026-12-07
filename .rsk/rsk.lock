@@ -75,3 +75,9 @@ version = 2
   version = "1.0.0"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
+
+[[skills]]
+  name = "comment-hygiene"
+  version = "0.1.0"
+  source = "@ralvarez-ai/ralvaskills"
+  transport = "registry"
