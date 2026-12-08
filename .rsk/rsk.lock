@@ -6,7 +6,7 @@ version = 2
   source = "@anthropics/skills"
   transport = "git"
   url = "https://github.com/anthropics/skills"
-  commit = "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
+  commit = "c82f95bc9d46711013adb11f692bcd915f559ce0"
   tree = "d79e2a5bb4df4a386c2adcdd9ab8709bba28c3f6"
   path = "skills/frontend-design"
 
@@ -18,7 +18,7 @@ version = 2
 
 [[skills]]
   name = "repo-tooling-architect"
-  version = "1.6.4"
+  version = "1.8.2"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
@@ -30,13 +30,13 @@ version = 2
 
 [[skills]]
   name = "docs-architect"
-  version = "1.2.2"
+  version = "1.2.3"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
 [[skills]]
   name = "rsk-guide"
-  version = "0.5.4"
+  version = "0.5.6"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
@@ -78,6 +78,6 @@ version = 2
 
 [[skills]]
   name = "comment-hygiene"
-  version = "0.1.0"
+  version = "0.1.2"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"

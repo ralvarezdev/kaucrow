@@ -27,40 +27,35 @@ Invoke the full skill when: the user wants a commit message or asks to commit, a
 
 Full guide: invoke the commit-author skill.
 
-## docs-architect v1.2.2
+## docs-architect v1.2.3
 
 Purpose: one `docs/` tree where the folder is the doc type, frontmatter is the state, and moving a file is a state change.
 
 ### Always-on rules
 
 - Pick the folder by the doc's job: `adr/` one decision; `ideas/` pre-plan; `plans/` scope and exit criteria; `designs/` how it is built; `reviews/` and `changes/` dated history; `guides/` and `methodology/` living `topic.md`; `backlog/`; `archive/` finished or obsolete.
-- Scaffold: create `docs/README.md` and `docs/templates/`; create other folders when their first doc exists.
-- Write-doc: copy the template, fill the frontmatter, link the doc to its origin.
+- Scaffold `docs/README.md` and `docs/templates/`; add other folders when their first doc exists. Write a doc by copying the template, filling the frontmatter and linking it to its origin.
 - Frontmatter on every doc except `README.md`, `inbox.md`, `templates/`: `status`, `project`, `date`, `related`. ADRs use their own schema.
-- Use relative markdown links; `related` paths are relative to `docs/`.
-- Link ADRs from designs (`[ADR 0002](../adr/0002-slug.md)`) instead of restating reasoning.
-- Write an ADR only for a real architecture decision (hard to reverse, surprising, real trade-off).
-- ADR numbers: sequential; take the next by scanning `adr/`.
-- Changing a decision: new ADR with `supersedes: N`; old one gets `status: superseded` and `superseded_by`.
+- Use relative markdown links; `related` paths are relative to `docs/`. Link ADRs from designs (`[ADR 0002](../adr/0002-slug.md)`) instead of restating the reasoning.
+- An ADR only for a real architecture decision (hard to reverse, surprising, real trade-off). Numbers are sequential, taken by scanning `adr/`. Changing one means a new ADR with `supersedes: N`, and `status: superseded` plus `superseded_by` on the old.
 - Backlog: queue layout (`inbox.md`, `<project>.md`, `done/YYYY-MM.md`) or item layout (`project.md`, `pending/`, `active/`, `done/`, `archive/`).
-- Flow: inbox → ideas → plans → designs → adr → backlog. On close: item to `done/`, doc `status: done`, then `archive/`.
+- Flow: inbox -> ideas -> plans -> designs -> adr -> backlog. On close: item to `done/`, doc `status: done`, then `archive/`.
 - Names: kebab-case, lowercase, no accents (`0004-use-nats.md`).
 - Run the skill's `docs_lint.py [docs-dir]` (stdlib, read-only) before declaring a docs change done.
 
 ### Hard constraints
 
-- Never edit an accepted ADR body; only `status` and `superseded_by`.
+- Never edit an accepted ADR body; only `status` and `superseded_by`. Never reuse an ADR number. Keep `adr/` flat, no per-project subfolder.
 - Never rewrite reviews or changes; add a new dated doc.
-- Never reuse an ADR number. Keep `adr/` flat; no per-project subfolder there.
 - Create a per-project subfolder inside a type only after ~10 files of that type.
-- Migrate: propose moves and renames, wait for approval, then move.
-- Stale work is pruned, not archived: a backlog item unmoved for 2-3 months is deleted or demoted, and drafts older than 2 months are promoted or deleted.
+- Migrate: propose moves and renames, wait for approval, then move. Drafts over 2 months old are promoted or deleted.
+- Stale work is pruned, not archived: a backlog item unmoved for 2-3 months is deleted or demoted.
 - Never duplicate these conventions in `CLAUDE.md`/`AGENTS.md`; point them at `docs/`.
 
 Invoke the full skill when: setting up `docs/`, writing a plan/design/ADR/review, triaging a backlog, or reorganizing an existing docs folder.
 Full guide: invoke the docs-architect skill.
 
-## rsk-guide v0.5.4
+## rsk-guide v0.5.6
 
 Operator's summary of the `rsk` CLI: manage ralvaskills skills via the `.rsk/` manifest, bundles, global installs, and the `rsk mcp` server.
 
@@ -71,7 +66,7 @@ Operator's summary of the `rsk` CLI: manage ralvaskills skills via the `.rsk/` m
 - Quote the exact command, then wait for the user to confirm, redirect or decline.
 - Use `--dry-run` when available if the user wants to preview.
 - Confirm each bundle and each pin separately, even after a blanket "yes".
-- Pin only skills that truly need auto-loading; installed-but-unpinned skills are not auto-loaded. Keep the pinned set small: the generated file has a 2000-token budget, and `rsk` warns once it passes.
+- Pin only skills that truly need auto-loading; installed-but-unpinned skills are not auto-loaded. Keep the pinned set small: the generated file has a 4000-token budget, and `rsk` warns once it passes.
 - Read-only commands (`rsk list`, `rsk catalog`, `rsk status` without `--stack`) need no confirmation.
 - Verify flags against `rsk --help`; the CLI is still in progress (draft).
 
@@ -124,33 +119,30 @@ Spend tokens where they buy accuracy. Cut what persists (context, cache, always-
 
 Full guide: invoke the token-economy skill.
 
-## repo-tooling-architect v1.6.4
+## repo-tooling-architect v1.8.2
 
 Repo-root tooling: `.editorconfig`, `.gitignore`, version pins, task runner, minimal pre-commit, env files, Renovate, agent instructions.
 
 ### Always-on rules
-- Add a tool only when it pays back on day one, costs less than going without, and no language-native option covers it; when in doubt, skip.
-- Always include `.editorconfig` and `.gitignore`; trim `.gitignore` per language, starting from github/gitignore.
-- Local-only exclusions go in `.git/info/exclude` or `~/.gitignore_global`, not the repo `.gitignore`.
-- Pin tools in one committed file - `mise.toml` by default, `.prototools` as alternative; CI installs the same versions.
-- Skip a task runner for single-language projects; add one for multi-language, multi-service, or many multi-step commands.
-- Task (`Taskfile.yml`) is the default, just (`justfile`) the alternative; settle on one per repo.
-- Task names: `module[:submodule…]:verb[:target|mode]` - verb after the module, env and service as targets, unprefixed only for repo-wide entry points (grammar in `TASKFILE.md`). Stay flat until a module has 5+ tasks.
+- Add a tool only when it pays back on day one and no language-native option covers it; when in doubt, skip.
+- Always include `.editorconfig` and `.gitignore`; trim `.gitignore` per language from github/gitignore. Local-only exclusions go in `.git/info/exclude` or `~/.gitignore_global`.
+- Pin tools in one committed file, `mise.toml` by default (`.prototools` alternative); CI installs the same versions.
+- Skip a task runner for single-language projects; add one for multi-language, multi-service or many multi-step commands. Task (`Taskfile.yml`) is the default, just (`justfile`) the alternative, one per repo.
+- Task names: `module[:submodule...]:verb[:target|mode]`, verb after the module, env and service as targets, unprefixed only for repo-wide entry points (grammar in `TASKFILE.md`). Stay flat until a module has 5+ tasks.
 - Pre-commit stays minimal: whitespace, EOF, large files, merge conflicts, YAML/JSON, gitleaks; language linters run in the editor and CI.
-- Non-secret config: committed `.env` plus git-ignored `.env.local`, loaded by Task `dotenv:`. Real secrets come from an external secret manager.
-- `.gitignore` must include `.env.local`; audit any `.env*` pattern. No `direnv` unless you need auto-activation on `cd`.
-- Renovate is the default: minor and patch grouped weekly, security immediate, major bumps labeled and never auto-merged; Dependabot suits tiny single-language repos.
-- CI defaults to GitHub Actions; `act` is an opt-in free local runner (when billing blocks), wired as one `ci:local` task with a gitignored `.secrets`.
-- `AGENTS.md` is the single source; `CLAUDE.md` stays thin (`@AGENTS.md` plus Claude-only lines); a nested `AGENTS.md` only when that package has its own commands or rules. Aim for under ~150 lines in `AGENTS.md`.
+- Non-secret config: committed `.env` plus ignored `.env.local`, loaded by Task `dotenv:`. Real secrets come from an external manager. `.gitignore` includes `.env.local`; audit every `.env*` pattern. No `direnv` unless you need auto-activation on `cd`.
+- Renovate by default: minor and patch grouped weekly, security immediate, major bumps labeled and never auto-merged; Dependabot suits tiny single-language repos.
+- CI defaults to GitHub Actions; `act` is an opt-in local runner wired as one `ci:local` task with a gitignored `.secrets`.
+- `AGENTS.md` is the single source; `CLAUDE.md` stays thin (`@AGENTS.md` plus Claude-only lines); a nested `AGENTS.md` only when that package has its own commands. Aim under ~150 lines.
 
 ### Hard constraints
-- Never copy a whole GitHub `.gitignore` default that covers languages you don't use.
-- Never put real secrets in `.env`; never commit them.
-- Never run language-specific linters or formatters in commit hooks.
-- Never duplicate content between `AGENTS.md` and `CLAUDE.md`. Generated blocks are never hand-edited.
-- Don't mix `Taskfile.yml` and `justfile` in one repo. Never mix task orderings in one namespace, or flattened and namespaced includes for one domain.
+- Never copy a whole `.gitignore` default for languages you don't use.
+- Never put or commit real secrets in `.env`; never run language linters or formatters in commit hooks.
+- Never duplicate `AGENTS.md` and `CLAUDE.md`; generated blocks are never hand-edited.
+- Don't mix `Taskfile.yml` and `justfile`, task orderings in one namespace, or flattened and namespaced includes for one domain.
 - Major dependency bumps are never auto-merged.
 - Don't reimplement the pipeline as shell scripts; run the real workflow file with `act`.
+- Never publish from an `act` run in the working checkout: a release task clones the tag and runs `act --bind` from the clone.
 
 Invoke the full skill when: scaffolding or auditing a repo's tooling layer, choosing pins, task runner, hooks, env files or Renovate, writing `AGENTS.md`/`CLAUDE.md`, or naming Taskfile tasks.
 
@@ -203,24 +195,22 @@ Invoke the full skill when: designing or splitting a test suite, a test sleeps o
 
 Full guide: invoke the test-designer skill.
 
-## comment-hygiene v0.1.0
+## comment-hygiene v0.1.2
 
-Audit overlong comments and docstrings in Go, Python and TypeScript. Report first, edit only after approval.
+Audit overlong comments and docstrings in Go, Python and TypeScript. Report first, edit after approval.
 
 ### Always-on rules
 - Warn: line > 100 chars, run >= 4 lines, block or docstring >= 4 lines or > 240 chars. Severe: line > 160, run >= 8, block or docstring >= 10 lines or > 800 chars.
-- Length is a signal, not a verdict. Read the preview before calling a finding real.
-- Never flag directives (`//go:build`, `//nolint`, `# noqa`, `# type:`, `// @ts-`, `// eslint-`, `/// <reference`, `//#region`) or license and SPDX headers. They must stay verbatim.
-- Exclude generated and vendored trees (`*.gen.go`, `*.pb.go`, `*_pb2.py`, `*.d.ts`, `gen/`, `dist/`, `vendor/`, `node_modules`, `.venv`, `.wt`).
-- Code fences, config snippets and command examples inside a comment are documentation. Do not rewrap them.
-- A comment explains why. If it narrates what the next line does, delete it or rename the symbol instead.
-- Reflow, do not shred. A long run that is one sentence is rewrapped, not split into a word ladder.
+- Length is a signal, not a verdict. Read the preview before reporting a finding.
+- Never flag directives (`//go:build`, `//nolint`, `# noqa`, `# type:`, `// @ts-`, `/// <reference`, `//#region`), license or SPDX headers, code fences, or generated and vendored trees.
+- A comment explains why. If it narrates what the next line does, delete it or rename the symbol.
+- Reflow, do not shred: a long run that is one sentence is rewrapped, not split into a word ladder.
 - A comment longer than a screen is a document: move it to `docs/` or an ADR and leave a one-line pointer.
 - Write the report to the OS temp dir as `comment-report-<timestamp>.md`, never into the repo unless asked.
 
 ### Hard constraints
-- Propose only. Editing comments is a separate, user-approved pass, one file at a time, tests green between files.
-- Never remove a license header, a directive or an exported symbol's contract line to satisfy a length rule.
+- Propose only. Editing is a separate, user-approved pass, one file at a time, tests green between files.
+- Never remove a license header, a directive, or an exported symbol's contract to satisfy a length rule.
 - Do not mass-rewrite generated code. Fix the generator input or exclude the tree.
 
 Invoke the full skill when: auditing comment length, trimming comment essays before a review, or wiring a comment gate into CI.
