@@ -9,3 +9,6 @@
 
 # rsk skill links (generated)
 .opencode/
+
+# Skills installed by rsk (symlinks into the rsk cache; rsk.lock pins them)
+.agents/skills/
