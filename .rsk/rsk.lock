@@ -18,7 +18,7 @@ version = 2
 
 [[skills]]
   name = "repo-tooling-architect"
-  version = "1.8.2"
+  version = "1.10.0"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 

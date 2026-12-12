@@ -1,0 +1,16 @@
+# Agent ignore rules (curated per language; keeps manifests readable)
+
+# TypeScript / Node
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+.turbo/
+.vite/
+coverage/
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lock
+bun.lockb

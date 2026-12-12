@@ -119,16 +119,18 @@ Spend tokens where they buy accuracy. Cut what persists (context, cache, always-
 
 Full guide: invoke the token-economy skill.
 
-## repo-tooling-architect v1.8.2
+## repo-tooling-architect v1.10.0
 
 Repo-root tooling: `.editorconfig`, `.gitignore`, version pins, task runner, minimal pre-commit, env files, Renovate, agent instructions.
 
 ### Always-on rules
 - Add a tool only when it pays back on day one and no language-native option covers it; when in doubt, skip.
 - Always include `.editorconfig` and `.gitignore`; trim `.gitignore` per language from github/gitignore. Local-only exclusions go in `.git/info/exclude` or `~/.gitignore_global`.
+- Add curated agent ignore files for committed noise (lockfiles, vendor, caches, build outputs) while keeping manifests readable: `.geminiignore` (Gemini CLI / Antigravity), `.ignore` (OpenCode, alongside `.gitignore`), and `permissions.deny` `Read(...)` rules (Claude Code has no `.claudeignore`).
 - Pin tools in one committed file, `mise.toml` by default (`.prototools` alternative); CI installs the same versions.
 - Skip a task runner for single-language projects; add one for multi-language, multi-service or many multi-step commands. Task (`Taskfile.yml`) is the default, just (`justfile`) the alternative, one per repo.
 - Task names: `module[:submodule...]:verb[:target|mode]`, verb after the module, env and service as targets, unprefixed only for repo-wide entry points (grammar in `TASKFILE.md`). Stay flat until a module has 5+ tasks.
+- One modernise linter per language, committed at the root and run by `lint` and CI: golangci-lint with `modernize` plus `go fix -diff`, ruff with `UP`/`FURB`, Biome or oxlint for TS/JS. `tsc --noEmit` is `typecheck`, never `lint`.
 - Pre-commit stays minimal: whitespace, EOF, large files, merge conflicts, YAML/JSON, gitleaks; language linters run in the editor and CI.
 - Non-secret config: committed `.env` plus ignored `.env.local`, loaded by Task `dotenv:`. Real secrets come from an external manager. `.gitignore` includes `.env.local`; audit every `.env*` pattern. No `direnv` unless you need auto-activation on `cd`.
 - Renovate by default: minor and patch grouped weekly, security immediate, major bumps labeled and never auto-merged; Dependabot suits tiny single-language repos.
