@@ -1,4 +1,4 @@
-import { useAlbum } from '@/features/album/store'
+import { useAlbum } from '@/album/store'
 
 /**
  * What every photo scene needs from the album: the photos, which one hangs in

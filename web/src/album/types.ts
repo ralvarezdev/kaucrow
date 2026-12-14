@@ -1,4 +1,4 @@
-import type { SceneId } from '@/features/scenes/ids'
+import type { SceneId } from '@/scenes/ids'
 
 export const PHOTO_GROUPS = ['friends', 'family'] as const
 export type PhotoGroup = (typeof PHOTO_GROUPS)[number]

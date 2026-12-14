@@ -1,6 +1,6 @@
 import { useTexture } from '@react-three/drei'
 import { Suspense, useCallback, useEffect, useState } from 'react'
-import type { Photo } from '@/features/album/types'
+import type { Photo } from '@/album/types'
 import { type Entry, faceKey, newEntry, nextStack, visibility } from './faceStack'
 import { RoundedPlane } from './RoundedPlane'
 import { toWorld } from './units'

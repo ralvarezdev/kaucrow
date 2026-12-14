@@ -1,6 +1,6 @@
-import { SHOW_FAMILY } from '@/features/album/config'
-import { PHOTO_NUMBERS, photoUrl, thumbUrl } from '@/features/album/data/seed'
-import type { Photo, PhotoGroup } from '@/features/album/types'
+import { SHOW_FAMILY } from '@/album/config'
+import { PHOTO_NUMBERS, photoUrl, thumbUrl } from '@/album/data/seed'
+import type { Photo, PhotoGroup } from '@/album/types'
 import type { PxRect } from '../shared/units'
 
 export type CrowdCard = {

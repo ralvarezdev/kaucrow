@@ -10,11 +10,11 @@ import {
   SceneSwitcher,
   useAlbum,
   useRotation,
-} from '@/features/album'
-import { RadioWidget } from '@/features/radio/RadioWidget'
-import { preloadScenes, SCENES } from '@/features/scenes/registry'
-import { SceneStage } from '@/features/scenes/SceneStage'
-import { BootContext } from '@/features/scenes/shared/MotionContext'
+} from '@/album'
+import { RadioWidget } from '@/radio/RadioWidget'
+import { preloadScenes, SCENES } from '@/scenes/registry'
+import { SceneStage } from '@/scenes/SceneStage'
+import { BootContext } from '@/scenes/shared/MotionContext'
 import { cx } from '@/lib/cx'
 import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion'
 import styles from './App.module.css'

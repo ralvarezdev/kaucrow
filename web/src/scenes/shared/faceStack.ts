@@ -1,4 +1,4 @@
-import type { Photo } from '@/features/album/types'
+import type { Photo } from '@/album/types'
 
 /** One photo face in a frame. Several can overlap briefly while one replaces another. */
 export type Entry = {

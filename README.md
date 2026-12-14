@@ -79,7 +79,7 @@ the rest of my life, in memory of Javier.
 
 The page rotates short lines under his name. Some are jokes only a
 programmer would get, some are plain. All of them live in
-[`web/src/features/album/data/phrases.ts`](web/src/features/album/data/phrases.ts),
+[`web/src/album/data/phrases.ts`](web/src/album/data/phrases.ts),
 and anyone who loved him is welcome to add one.
 
 > Compiled without warnings. · Thanks for the rice. · cargo run forever. ·
@@ -90,7 +90,7 @@ and anyone who loved him is welcome to add one.
 Two links in the page point to things that matter in the fight against
 leukemia: where to donate to research and patient support, and how to join
 a bone marrow registry. They are in
-[`web/src/features/album/data/support.ts`](web/src/features/album/data/support.ts):
+[`web/src/album/data/support.ts`](web/src/album/data/support.ts):
 
 | Kind | Organization |
 | --- | --- |
@@ -115,9 +115,9 @@ would like to share. Big or small, all of it counts.
 | What | Where |
 | --- | --- |
 | Memories, thanks, what you admired and appreciate | a file in [`memories/`](memories/), see its [README](memories/README.md) |
-| Phrases | [`web/src/features/album/data/phrases.ts`](web/src/features/album/data/phrases.ts) |
+| Phrases | [`web/src/album/data/phrases.ts`](web/src/album/data/phrases.ts) |
 | Photos | [`web/public/photos/`](web/public/photos/), see [Adding photos](#adding-photos) |
-| Names and notes for photos | [`web/src/features/album/data/seed.ts`](web/src/features/album/data/seed.ts) |
+| Names and notes for photos | [`web/src/album/data/seed.ts`](web/src/album/data/seed.ts) |
 
 ### How: only through pull requests
 
@@ -196,7 +196,7 @@ done
 these photos show real people.
 
 Then list the file numbers in
-[`web/src/features/album/data/seed.ts`](web/src/features/album/data/seed.ts)
+[`web/src/album/data/seed.ts`](web/src/album/data/seed.ts)
 (`PHOTO_NUMBERS`, files named `javier-0001.webp` and so on). The scenes show
 a different selection on each load.
 
@@ -209,7 +209,7 @@ them elsewhere without asking.
   the expanded view.
 - Family photos. Everyone is `friends` for now, so the Family group is
   hidden. Set `SHOW_FAMILY = true` in
-  [`web/src/features/album/config.ts`](web/src/features/album/config.ts) once
+  [`web/src/album/config.ts`](web/src/album/config.ts) once
   there are some, and mark which photos are family.
 
 ---
@@ -275,9 +275,8 @@ web/src/
     Crow/       the crow sprite, with gaze and caw
     Ferris/     the pixel crab and its patrol
     ui/         Button, Chip, Field, Dialog
-  features/
-    album/      store, header, phrases, expanded view, support links, seed data
-    scenes/     night-sky, gallery, table, growing, dotfiles, shared frame code
+  album/      store, header, phrases, expanded view, support links, seed data
+  scenes/     night-sky, gallery, table, growing, dotfiles, shared frame code
   styles/
     tokens.css  shared spacing, radii, colours
     themes.css  one theme per scene, chosen with data-scene

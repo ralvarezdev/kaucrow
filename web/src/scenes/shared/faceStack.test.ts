@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Photo } from '@/features/album/types'
+import type { Photo } from '@/album/types'
 import { type Entry, newEntry, nextStack, visibility } from './faceStack'
 
 const photo = (url: string): Photo => ({

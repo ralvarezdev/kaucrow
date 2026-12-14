@@ -21,8 +21,8 @@ a pull request and is read before it is merged. Content rules live in `README.md
 
 ```
 web/src/components/       Crow sprite, Ferris crab, shared ui/ primitives
-web/src/features/album/   store, phrases, seed data, expanded view, support links
-web/src/features/scenes/  one file per scene, shared frame code, scene registry
+web/src/album/   store, phrases, seed data, expanded view, support links
+web/src/scenes/  one file per scene, shared frame code, scene registry
 web/src/styles/           tokens.css (spacing/radii), themes.css (one theme per scene)
 web/public/photos/        committed WebP photos and thumb/ (480px) for the Growing scene
 memories/                 one markdown file per person; not rendered on the site yet
@@ -35,7 +35,7 @@ memories/                 one markdown file per person; not rendered on the site
   file, so a palette change means editing both places.
 - A new photo is converted to WebP with `-strip` (drops EXIF and location), given a
   480px `thumb/` copy, then its number added to `PHOTO_NUMBERS` in
-  `features/album/data/seed.ts`.
+  `web/src/album/data/seed.ts`.
 - Everything animated honours `prefers-reduced-motion`, and the hidden list of real
   buttons mirroring the canvas photos is the keyboard/screen-reader path — keep
   both when adding or changing a scene.

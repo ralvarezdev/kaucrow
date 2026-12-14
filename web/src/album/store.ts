@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { SCENE_IDS, type SceneId } from '@/features/scenes/ids'
+import { SCENE_IDS, type SceneId } from '@/scenes/ids'
 import { SEED_PHOTOS } from './data/seed'
 import { loadFavorites, photoKey, saveFavorites } from './favorites'
 import type { GroupFilter, Photo } from './types'

@@ -1,6 +1,6 @@
 import { Select } from '@/components/ui'
-import { SCENE_IDS, type SceneId } from '@/features/scenes/ids'
-import { SCENES } from '@/features/scenes/registry'
+import { SCENE_IDS, type SceneId } from '@/scenes/ids'
+import { SCENES } from '@/scenes/registry'
 import { PROFILE_URL } from '../config'
 import { useAlbum } from '../store'
 import { FavoritesButton } from './FavoritesButton'

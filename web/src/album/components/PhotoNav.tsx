@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui'
-import { SCENES } from '@/features/scenes/registry'
+import { SCENES } from '@/scenes/registry'
 import { useAlbum } from '../store'
 import styles from './PhotoNav.module.css'
 

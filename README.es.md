@@ -81,7 +81,7 @@ vida, en memoria de Javier.
 
 La página rota frases cortas debajo de su nombre. Algunas son chistes que solo
 entiende un programador, otras son sencillas. Todas están en
-[`web/src/features/album/data/phrases.ts`](web/src/features/album/data/phrases.ts),
+[`web/src/album/data/phrases.ts`](web/src/album/data/phrases.ts),
 y cualquiera que lo quiso puede añadir una.
 
 > Compiled without warnings. · Thanks for the rice. · cargo run forever. ·
@@ -92,7 +92,7 @@ y cualquiera que lo quiso puede añadir una.
 Dos enlaces en la página apuntan a cosas que importan en la lucha contra la
 leucemia: dónde donar para la investigación y el apoyo a pacientes, y cómo
 unirse a un registro de donantes de médula ósea. Están en
-[`web/src/features/album/data/support.ts`](web/src/features/album/data/support.ts):
+[`web/src/album/data/support.ts`](web/src/album/data/support.ts):
 
 | Tipo | Organización |
 | --- | --- |
@@ -118,9 +118,9 @@ cuenta.
 | Qué | Dónde |
 | --- | --- |
 | Recuerdos, agradecimientos, lo que admirabas y aprecias | un archivo en [`memories/`](memories/), mira su [README](memories/README.md) |
-| Frases | [`web/src/features/album/data/phrases.ts`](web/src/features/album/data/phrases.ts) |
+| Frases | [`web/src/album/data/phrases.ts`](web/src/album/data/phrases.ts) |
 | Fotos | [`web/public/photos/`](web/public/photos/), mira [Agregar fotos](#agregar-fotos) |
-| Nombres y notas para las fotos | [`web/src/features/album/data/seed.ts`](web/src/features/album/data/seed.ts) |
+| Nombres y notas para las fotos | [`web/src/album/data/seed.ts`](web/src/album/data/seed.ts) |
 
 ### Cómo: solo con pull requests
 
@@ -199,7 +199,7 @@ done
 fotos muestran a personas reales.
 
 Luego anota los números de archivo en
-[`web/src/features/album/data/seed.ts`](web/src/features/album/data/seed.ts)
+[`web/src/album/data/seed.ts`](web/src/album/data/seed.ts)
 (`PHOTO_NUMBERS`, archivos llamados `javier-0001.webp` y así). Las escenas
 muestran una selección distinta en cada carga.
 
@@ -212,7 +212,7 @@ favor, no las uses en otro lugar sin preguntar.
   foto en la vista ampliada.
 - Fotos de familia. Por ahora todas son de amigos (`friends`), así que el
   grupo Familia está oculto. Cuando haya, cambia `SHOW_FAMILY = true` en
-  [`web/src/features/album/config.ts`](web/src/features/album/config.ts) y
+  [`web/src/album/config.ts`](web/src/album/config.ts) y
   marca cuáles son de familia.
 
 ---
@@ -268,9 +268,8 @@ web/src/
     Crow/       el sprite del cuervo, con mirada y graznido
     Ferris/     el cangrejo en pixel art y su recorrido
     ui/         Button, Chip, Field, Dialog
-  features/
-    album/      estado, encabezado, frases, vista ampliada, enlaces de ayuda, datos
-    scenes/     night-sky, gallery, table, growing, dotfiles, código común de marcos
+  album/      estado, encabezado, frases, vista ampliada, enlaces de ayuda, datos
+  scenes/     night-sky, gallery, table, growing, dotfiles, código común de marcos
   styles/
     tokens.css  espaciado, radios y colores compartidos
     themes.css  un tema por escena, elegido con data-scene
