@@ -1,0 +1,9 @@
+
+body{margin:0}
+button,input,textarea{font-family:'Karla',system-ui,sans-serif}
+.print{padding:0;cursor:pointer}
+.print:hover{box-shadow:0 2px 4px rgba(60,40,20,.3),0 18px 30px rgba(60,40,20,.3)!important}
+.print:focus-visible,.ctl:focus-visible{outline:3px solid #2E241B;outline-offset:3px}
+.ctl{cursor:pointer}
+.field{width:100%;box-sizing:border-box;background:#FFFDF5;color:#2E241B;border:1px solid #8C7A5E;border-radius:4px;padding:12px 14px;font-size:15px}
+.field:focus-visible{outline:2px solid #2E241B;outline-offset:2px}

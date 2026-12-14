@@ -1,0 +1,9 @@
+
+body{margin:0}
+button,input,textarea{font-family:'Instrument Sans',system-ui,sans-serif}
+.sky{padding:0;cursor:pointer}
+.sky:hover{opacity:1!important;filter:none!important}
+.sky:focus-visible,.ctl:focus-visible{outline:2px solid #F2D9A6;outline-offset:3px}
+.ctl{cursor:pointer}
+.field{width:100%;box-sizing:border-box;background:#0E1020;color:#F6EFE2;border:1px solid rgba(246,239,226,.3);border-radius:6px;padding:12px 14px;font-size:15px}
+.field:focus-visible{outline:2px solid #F2D9A6;outline-offset:2px}

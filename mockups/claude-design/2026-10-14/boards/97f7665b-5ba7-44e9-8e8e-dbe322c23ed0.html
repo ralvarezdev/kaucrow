@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Memorial album, night sky, no captions</title>
+<script src="../assets/resources.js"></script>
+<script src="../assets/654b7f6201e7.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="../assets/7401f7f75ad3.css">
+<link rel="stylesheet" href="../assets/9980a72498a1.css">
+</helmet>
+<div sc-camel-on-mouse-move="{{ onMove }}" style="position: relative; width: 1280px; height: 800px; overflow: hidden; box-sizing: border-box; font-family: 'Instrument Sans', system-ui, sans-serif; color: #F6EFE2; background: radial-gradient(1px 1px at 8% 12%, rgba(255,255,255,.7) 50%, transparent 52%), radial-gradient(1px 1px at 17% 71%, rgba(255,255,255,.5) 50%, transparent 52%), radial-gradient(1.5px 1.5px at 26% 38%, rgba(255,255,255,.6) 50%, transparent 52%), radial-gradient(1px 1px at 34% 90%, rgba(255,255,255,.5) 50%, transparent 52%), radial-gradient(1px 1px at 43% 8%, rgba(255,255,255,.6) 50%, transparent 52%), radial-gradient(1.5px 1.5px at 51% 83%, rgba(255,255,255,.7) 50%, transparent 52%), radial-gradient(1px 1px at 58% 27%, rgba(255,255,255,.5) 50%, transparent 52%), radial-gradient(1px 1px at 66% 94%, rgba(255,255,255,.6) 50%, transparent 52%), radial-gradient(1.5px 1.5px at 74% 15%, rgba(255,255,255,.7) 50%, transparent 52%), radial-gradient(1px 1px at 81% 58%, rgba(255,255,255,.5) 50%, transparent 52%), radial-gradient(1px 1px at 88% 33%, rgba(255,255,255,.6) 50%, transparent 52%), radial-gradient(1.5px 1.5px at 93% 78%, rgba(255,255,255,.6) 50%, transparent 52%), radial-gradient(1px 1px at 3% 49%, rgba(255,255,255,.5) 50%, transparent 52%), radial-gradient(1px 1px at 97% 6%, rgba(255,255,255,.5) 50%, transparent 52%), radial-gradient(ellipse at 52% 46%, #222549 0%, #141733 45%, #0B0D1C 100%)">
+
+<div style="position: absolute; left: 0; top: 0; width: 1280px; height: 800px; pointer-events: none; transition: transform .25s ease-out; transform: {{ farT }}">
+<sc-for list="{{ farItems }}" as="c" hint-placeholder-count="9">
+<button type="button" class="sky" aria-label="{{ c.label }}" sc-camel-on-click="{{ c.pick }}" style="position: absolute; {{ c.style }}"></button>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 0; top: 0; width: 1280px; height: 800px; pointer-events: none; transition: transform .25s ease-out; transform: {{ midT }}">
+<svg aria-hidden="true" width="1280" height="800" sc-camel-view-box="0 0 1280 800" style="position: absolute; left: 0; top: 0">
+<g stroke="rgba(242,217,166,0.22)" stroke-width="1" fill="none" stroke-dasharray="2 5">
+<path d="{{ line1 }}"></path>
+<path d="{{ line2 }}"></path>
+</g>
+</svg>
+<sc-for list="{{ midItems }}" as="c" hint-placeholder-count="8">
+<button type="button" class="sky" aria-label="{{ c.label }}" sc-camel-on-click="{{ c.pick }}" style="position: absolute; {{ c.style }}"></button>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 0; top: 0; width: 1280px; height: 800px; pointer-events: none; transition: transform .25s ease-out; transform: {{ nearT }}">
+<div style="position: absolute; left: 470px; top: 190px; width: 400px; height: 300px; box-sizing: border-box; background: {{ focusTone }}; transition: background .35s; border: 10px solid #F4EEE2; box-shadow: 0 0 90px rgba(242,217,166,.28), 0 24px 60px rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; color: #2A2118; font-size: 14px; letter-spacing: .08em; text-transform: uppercase">{{ focusLabel }}</div>
+</div>
+
+<button type="button" class="ctl" aria-label="Previous photo" sc-camel-on-click="{{ prev }}" style="position: absolute; left: 408px; top: 318px; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(246,239,226,.45); background: rgba(14,16,32,.6); color: #F6EFE2; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+</button>
+<button type="button" class="ctl" aria-label="Next photo" sc-camel-on-click="{{ next }}" style="position: absolute; left: 888px; top: 318px; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(246,239,226,.45); background: rgba(14,16,32,.6); color: #F6EFE2; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>
+</button>
+
+<div style="position: absolute; left: 56px; top: 48px; display: flex; flex-direction: column; gap: 6px; pointer-events: none">
+<div style="font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #B9B7CC">Remembering</div>
+<div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 80px; line-height: 1; color: #F6EFE2">[NAME]</div>
+<div style="font-size: 15px; letter-spacing: .14em; color: #B9B7CC">[YEAR] – [YEAR]</div>
+</div>
+
+<button type="button" class="ctl" sc-camel-on-click="{{ openAdd }}" style="position: absolute; right: 56px; top: 52px; height: 44px; padding: 0 24px; border-radius: 999px; border: 1px solid {{ accent }}; background: transparent; color: {{ accent }}; font-size: 15px; font-weight: 500; letter-spacing: .02em">Add a photo</button>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 28px; text-align: center; font-size: 13px; letter-spacing: .06em; color: #A9A8BC; pointer-events: none">Move the mouse to look around · Click a star to bring it closer</div>
+
+<sc-if value="{{ adding }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; width: 1280px; height: 800px; background: rgba(8,9,20,.78); display: flex; align-items: center; justify-content: center">
+<div style="width: 480px; box-sizing: border-box; padding: 32px; background: #171A36; border: 1px solid rgba(246,239,226,.2); display: flex; flex-direction: column; gap: 18px">
+<div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 34px; line-height: 1.1; color: #F6EFE2">Add a photo of [NAME]</div>
+<label style="position: relative; height: 120px; border: 1px dashed rgba(246,239,226,.5); display: flex; align-items: center; justify-content: center; font-size: 15px; color: #D8D6E6; cursor: pointer">Choose a photo from your device
+<input type="file" accept="image/*" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer">
+</label>
+<div style="display: flex; justify-content: flex-end; gap: 12px">
+<button type="button" class="ctl" sc-camel-on-click="{{ closeAdd }}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(246,239,226,.4); background: transparent; color: #F6EFE2; font-size: 15px">Cancel</button>
+<button type="button" class="ctl" sc-camel-on-click="{{ submit }}" style="height: 44px; padding: 0 22px; border-radius: 999px; border: 0; background: #F2D9A6; color: #1A1530; font-size: 15px; font-weight: 500">Add to the album</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#F2D9A6&quot;,&quot;options&quot;:[&quot;#F2D9A6&quot;,&quot;#BFD3F2&quot;,&quot;#F2C4B5&quot;]},&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:800}}">
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+const tones = ['#7C8FB5','#8E7FA8','#A6B8A0','#D9B8A8','#7C8FB5','#A6B8A0','#C9A27A','#8E7FA8','#D9B8A8','#C9A27A','#7C8FB5','#A6B8A0','#D9B8A8','#8E7FA8','#C9A27A','#7C8FB5','#A6B8A0','#C9A27A'];
+const letters = 'ABCDEFGHIJKLMNOPQR';
+const photos = tones.map((t, i) => ({ tone: t, name: '[FRIEND ' + letters[i] + ']', note: '[A short note from the friend who added this photo]', mine: false }));
+this.state = { px: 0, py: 0, photos, slots: Array.from({ length: 17 }, (_, i) => i), focus: 17, tour: 0, adding: false, name: '', note: '' };
+}
+slotDefs() {
+return [
+[100,240,70,52,-6,1],[480,70,56,74,5,1],[660,120,64,48,-3,1],[1000,90,66,50,4,1],[1150,200,52,70,-7,1],[1140,560,70,52,6,1],[70,610,60,80,-5,1],[190,700,66,48,4,1],[1050,730,56,40,-4,1],
+[150,330,128,96,-4,0],[300,500,104,138,5,0],[330,200,110,82,-6,0],[940,250,140,105,5,0],[930,470,100,134,-5,0],[1070,390,96,72,3,0],[60,440,90,68,6,0],[940,650,110,82,-3,0],
+[190,520,90,68,5,0]
+];
+}
+pick(i) {
+const s = this.state.slots.slice();
+const t = s[i];
+s[i] = this.state.focus;
+this.setState({ slots: s, focus: t, tour: i });
+}
+renderVals() {
+const st = this.state;
+const defs = this.slotDefs();
+const items = st.slots.map((pid, i) => {
+const d = defs[i];
+const ph = st.photos[pid];
+const far = d[5] === 1;
+const style = 'left:' + d[0] + 'px;top:' + d[1] + 'px;width:' + d[2] + 'px;height:' + d[3] + 'px;transform:rotate(' + d[4] + 'deg);background:' + ph.tone + ';border:' + (far ? 3 : 4) + 'px solid ' + (far ? '#E9E4D8' : '#F1ECE0') + ';box-sizing:border-box;pointer-events:auto;opacity:' + (far ? 0.5 : 0.85) + ';' + (far ? 'filter:blur(1px);' : 'box-shadow:0 0 28px rgba(242,217,166,.18);') + 'transition:background .35s, opacity .2s;';
+return { far, style, label: 'View photo ' + (i + 1), pick: () => this.pick(i) };
+});
+const c = (i) => { const d = defs[i]; return (d[0] + d[2] / 2) + ' ' + (d[1] + d[3] / 2); };
+const fc = '670 340';
+const line1 = 'M' + c(15) + ' L' + c(9) + ' L' + c(11) + ' L' + fc + ' L' + c(12) + ' L' + c(14) + ' L' + c(13) + ' L' + c(16);
+const line2 = 'M' + c(9) + ' L' + c(10) + ' L' + fc;
+const f = st.photos[st.focus];
+const n = st.slots.length;
+return {
+accent: this.props.accent ?? '#F2D9A6',
+farItems: items.filter((x) => x.far),
+midItems: items.filter((x) => !x.far),
+farT: 'translate(' + (-st.px * 8) + 'px,' + (-st.py * 6) + 'px)',
+midT: 'translate(' + (-st.px * 18) + 'px,' + (-st.py * 14) + 'px)',
+nearT: 'translate(' + (-st.px * 30) + 'px,' + (-st.py * 22) + 'px)',
+line1, line2,
+focusTone: f.tone,
+focusLabel: f.mine ? 'Your photo' : 'Photo',
+focusName: f.name,
+focusNote: f.note,
+adding: st.adding,
+name: st.name,
+note: st.note,
+onMove: (e) => {
+const r = e.currentTarget.getBoundingClientRect();
+this.setState({ px: ((e.clientX - r.left) / r.width - 0.5) * 2, py: ((e.clientY - r.top) / r.height - 0.5) * 2 });
+},
+prev: () => this.pick((st.tour - 1 + n) % n),
+next: () => this.pick((st.tour + 1) % n),
+openAdd: () => this.setState({ adding: true }),
+closeAdd: () => this.setState({ adding: false, name: '', note: '' }),
+setName: (e) => this.setState({ name: e.target.value }),
+setNote: (e) => this.setState({ note: e.target.value }),
+submit: () => {
+const photos = st.photos.concat([{ tone: '#EBC77D', name: st.name.trim() || '[YOUR NAME]', note: st.note.trim() || '[Your note]', mine: true }]);
+this.setState({ photos, slots: st.slots.concat([st.focus]), focus: photos.length - 1, adding: false, name: '', note: '' });
+}
+};
+}
+}
+</script>
+
+
+</body></html>

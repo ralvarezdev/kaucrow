@@ -1,0 +1,10 @@
+# Generated preview/capture output: keep only source/index files and reference images.
+**/_captures/
+**/.cache/
+**/shots/
+**/screens/
+**/shots-*/
+**/tmp/
+**/node_modules/
+**/.vite/
+**/dist/

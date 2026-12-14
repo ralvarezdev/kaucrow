@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Memorial album, table of prints, no captions</title>
+<script src="../assets/resources.js"></script>
+<script src="../assets/654b7f6201e7.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="../assets/4cc21c2ce046.css">
+<link rel="stylesheet" href="../assets/bb5e85c52f0d.css">
+</helmet>
+<div sc-camel-on-mouse-move="{{ onMove }}" style="position: relative; width: 1280px; height: 800px; overflow: hidden; background: #CDBA9A; font-family: 'Karla', system-ui, sans-serif; color: #2E241B">
+
+<div style="position: absolute; left: 0; top: 0; width: 1280px; height: 800px; perspective: 1400px">
+<div style="position: absolute; left: 640px; top: 470px; width: 0; height: 0; transform-style: preserve-3d">
+<div style="position: absolute; left: -1200px; top: -900px; width: 2400px; height: 1800px; transform-style: preserve-3d; transition: transform .3s ease-out; transform: {{ planeT }}; background: radial-gradient(ellipse 30% 30% at 50% 50%, rgba(255,247,226,.65) 0%, rgba(255,247,226,0) 100%), repeating-linear-gradient(0deg, rgba(120,90,50,.06) 0 2px, transparent 2px 7px), repeating-linear-gradient(90deg, rgba(120,90,50,.06) 0 2px, transparent 2px 7px), #D8C6A6">
+
+<sc-for list="{{ prints }}" as="p" hint-placeholder-count="12">
+<button type="button" class="print" aria-label="{{ p.label }}" sc-camel-on-click="{{ p.pick }}" style="position: absolute; {{ p.style }}"><span style="position: absolute; left: 14px; top: 14px; right: 14px; bottom: 46px; background: {{ p.tone }}; transition: background .35s"></span></button>
+</sc-for>
+
+<div style="position: absolute; left: 1016px; top: 734px; width: 368px; height: 332px; box-sizing: border-box; background: #FFFDF8; transform: translateZ(110px) rotate(-2deg); box-shadow: 0 2px 4px rgba(60,40,20,.3), 0 36px 50px rgba(60,40,20,.35)">
+<div style="position: absolute; left: 16px; top: 16px; right: 16px; bottom: 56px; background: {{ focusTone }}; transition: background .35s; display: flex; align-items: center; justify-content: center; color: #2A2118; font-size: 14px; letter-spacing: .08em; text-transform: uppercase">{{ focusLabel }}</div>
+<div style="position: absolute; left: 154px; top: -12px; width: 64px; height: 24px; background: rgba(236,222,178,.8); transform: rotate(-3deg)"></div>
+</div>
+
+</div>
+</div>
+</div>
+
+<div style="position: absolute; left: 48px; top: 36px; display: flex; flex-direction: column; gap: 4px; pointer-events: none">
+<div style="font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #4A3B2C">Remembering</div>
+<div style="font-family: 'Newsreader', Georgia, serif; font-weight: 300; font-size: 64px; line-height: 1; color: #2E241B">[NAME]</div>
+<div style="font-size: 15px; letter-spacing: .14em; color: #4A3B2C">[YEAR] – [YEAR]</div>
+</div>
+
+<button type="button" class="ctl" sc-camel-on-click="{{ openAdd }}" style="position: absolute; right: 48px; top: 40px; height: 44px; padding: 0 24px; border-radius: 999px; border: 0; background: {{ accent }}; color: #F6EEDD; font-size: 15px; font-weight: 500">Add a photo</button>
+
+
+<div style="position: absolute; right: 48px; bottom: 22px; font-size: 13px; letter-spacing: .05em; color: #4A3B2C; pointer-events: none">Move the mouse to look around · Click a print to pick it up</div>
+
+<sc-if value="{{ adding }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; width: 1280px; height: 800px; background: rgba(46,36,27,.7); display: flex; align-items: center; justify-content: center">
+<div style="width: 480px; box-sizing: border-box; padding: 32px; background: #FBF3D9; color: #2E241B; box-shadow: 0 24px 60px rgba(0,0,0,.4); display: flex; flex-direction: column; gap: 18px">
+<div style="font-family: 'Newsreader', Georgia, serif; font-weight: 300; font-size: 34px; line-height: 1.1">Add a photo of [NAME]</div>
+<label style="position: relative; height: 120px; border: 1px dashed #6B5A42; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #4A3B2C; cursor: pointer">Choose a photo from your device
+<input type="file" accept="image/*" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer">
+</label>
+<div style="display: flex; justify-content: flex-end; gap: 12px">
+<button type="button" class="ctl" sc-camel-on-click="{{ closeAdd }}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #6B5A42; background: transparent; color: #2E241B; font-size: 15px">Cancel</button>
+<button type="button" class="ctl" sc-camel-on-click="{{ submit }}" style="height: 44px; padding: 0 22px; border-radius: 999px; border: 0; background: #2E241B; color: #F6EEDD; font-size: 15px; font-weight: 500">Add to the album</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#2E241B&quot;,&quot;options&quot;:[&quot;#2E241B&quot;,&quot;#3F5B4F&quot;,&quot;#5A3A32&quot;]},&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:800}}">
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+const tones = ['#9DB4C0','#D4A373','#8FA98B','#C98B7B','#A39BC0','#D9C27A','#7FA3A0','#C98B7B','#9DB4C0','#8FA98B','#D4A373','#A39BC0','#D4A373'];
+const letters = 'ABCDEFGHIJKLM';
+const photos = tones.map((t, i) => ({ tone: t, name: '[FRIEND ' + letters[i] + ']', note: '[A short note from the friend who added this photo]', mine: false }));
+this.state = { px: 0, py: 0, photos, slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], focus: 12, adding: false, name: '', note: '' };
+}
+slotDefs() {
+return [
+[600,500,240,216,-8],[860,420,200,230,6],[1100,300,220,198,4],[1260,440,260,232,-5],[1500,280,240,216,-7],[1560,560,220,250,9],
+[560,820,260,240,5],[780,940,230,210,-6],[1400,860,250,225,7],[1680,940,210,240,-9],[1200,1130,240,216,3],[940,1190,200,230,-4],
+[740,690,210,190,-3]
+];
+}
+pick(i) {
+const s = this.state.slots.slice();
+const t = s[i];
+s[i] = this.state.focus;
+this.setState({ slots: s, focus: t });
+}
+renderVals() {
+const st = this.state;
+const defs = this.slotDefs();
+const prints = st.slots.map((pid, i) => {
+const d = defs[i];
+const ph = st.photos[pid];
+return {
+label: 'Pick up photo ' + (i + 1),
+tone: ph.tone,
+name: ph.name,
+style: 'left:' + d[0] + 'px;top:' + d[1] + 'px;width:' + d[2] + 'px;height:' + d[3] + 'px;box-sizing:border-box;background:#FBF8F1;border:0;transform:rotate(' + d[4] + 'deg);box-shadow:0 1px 2px rgba(60,40,20,.3), 0 8px 16px rgba(60,40,20,.2);',
+pick: () => this.pick(i)
+};
+});
+const f = st.photos[st.focus];
+return {
+accent: this.props.accent ?? '#2E241B',
+prints,
+planeT: 'rotateX(42deg) translate(' + (-st.px * 50) + 'px,' + (-st.py * 40) + 'px)',
+focusTone: f.tone,
+focusLabel: f.mine ? 'Your photo' : 'Photo',
+focusName: f.name,
+focusNote: f.note,
+adding: st.adding,
+name: st.name,
+note: st.note,
+onMove: (e) => {
+const r = e.currentTarget.getBoundingClientRect();
+this.setState({ px: ((e.clientX - r.left) / r.width - 0.5) * 2, py: ((e.clientY - r.top) / r.height - 0.5) * 2 });
+},
+openAdd: () => this.setState({ adding: true }),
+closeAdd: () => this.setState({ adding: false, name: '', note: '' }),
+setName: (e) => this.setState({ name: e.target.value }),
+setNote: (e) => this.setState({ note: e.target.value }),
+submit: () => {
+const photos = st.photos.concat([{ tone: '#EBC77D', name: st.name.trim() || '[YOUR NAME]', note: st.note.trim() || '[Your note]', mine: true }]);
+this.setState({ photos, slots: st.slots.concat([st.focus]), focus: photos.length - 1, adding: false, name: '', note: '' });
+}
+};
+}
+}
+</script>
+
+
+</body></html>

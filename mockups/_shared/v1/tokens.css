@@ -1,0 +1,304 @@
+/* Shared mockup design tokens and furniture. Not app code. */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/inter-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/jetbrainsmono-latin.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f4f2ea;
+  --surface: #faf8f2;
+  --card: #fbf9f4;
+  --elevated: #ece8db;
+  --field: #fffdf8;
+  --line: #d7d3c5;
+  --line-subtle: #e7e3d7;
+  --line-strong: #7d7b6d;
+
+  --text: #141712;
+  --muted: #4f574e;
+  --faint: #5f665c;
+
+  --accent: #1f3f57;
+  --accent-text: #1f3f57;
+  --tint: rgba(31, 63, 87, 0.08);
+  --on-accent: #fbf9f4;
+  --btn-bg: #1f3f57;
+  --btn-fg: #fbf9f4;
+
+  --data: #0e6a77;
+  --income: #1b6a3e;
+  --income-soft: rgba(27, 106, 62, 0.1);
+  --expense: #a3302a;
+  --expense-soft: rgba(163, 48, 42, 0.1);
+  --pending: #7a5809;
+  --pending-soft: rgba(122, 88, 9, 0.12);
+  --partial: #2f56b5;
+  --invest: #6550d1;
+  --draft: #85519d;
+
+  --sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-values: var(--mono);
+
+  --shadow: none;
+  --pop: 0 18px 48px rgba(20, 23, 18, 0.16);
+  --scrim: rgba(15, 18, 14, 0.42);
+
+  --fs-meta: 12px;
+  --fs-table: 13px;
+  --fs-body: 14px;
+  --fs-section: 16px;
+  --fs-title: 22px;
+  --fs-kpi: 26px;
+  --fs-hero: 44px;
+  --fs-mobile-hero: 34px;
+
+  --pad: 28px;
+  --gap: 24px;
+  --row-h: 40px;
+  --control-h: 32px;
+  --radius: 0px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101411;
+  --surface: #161b18;
+  --card: #1a201c;
+  --elevated: #222a24;
+  --field: #171d19;
+  --line: #2d352f;
+  --line-subtle: #222a24;
+  --line-strong: #798074;
+
+  --text: #ede9dd;
+  --muted: #a9ac9e;
+  --faint: #989b8d;
+
+  --accent: #9dbccb;
+  --accent-text: #9dbccb;
+  --tint: rgba(157, 188, 203, 0.12);
+  --on-accent: #0f1411;
+  --btn-bg: #9dbccb;
+  --btn-fg: #0f1411;
+
+  --data: #4ec3d4;
+  --income: #5fd08f;
+  --income-soft: rgba(95, 208, 143, 0.12);
+  --expense: #ff8479;
+  --expense-soft: rgba(255, 132, 121, 0.12);
+  --pending: #e0b54a;
+  --pending-soft: rgba(224, 181, 74, 0.14);
+  --partial: #8db0ff;
+  --invest: #a493ff;
+  --draft: #c48ae0;
+
+  --pop: 0 18px 48px rgba(0, 0, 0, 0.5);
+  --scrim: rgba(0, 0, 0, 0.56);
+}
+
+/* Alternative action colour: the current near-black ink instead of ledger blue-black. */
+html[data-palette="ink"] {
+  --accent: #16150f;
+  --accent-text: #16150f;
+  --tint: rgba(22, 21, 15, 0.08);
+  --on-accent: #f4f2ea;
+  --btn-bg: #16150f;
+  --btn-fg: #f4f2ea;
+}
+html[data-theme="dark"][data-palette="ink"] {
+  --accent: #efebe0;
+  --accent-text: #efebe0;
+  --tint: rgba(239, 235, 224, 0.1);
+  --on-accent: #131311;
+  --btn-bg: #efebe0;
+  --btn-fg: #131311;
+}
+
+html[data-density="compact"] {
+  --pad: 20px;
+  --gap: 16px;
+  --row-h: 34px;
+  --fs-body: 13.5px;
+  --fs-title: 20px;
+  --fs-kpi: 23px;
+  --fs-hero: 38px;
+  --fs-mobile-hero: 30px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--fs-body) / 1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:where(a, button, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--accent-text);
+  text-underline-offset: 3px;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.faint {
+  color: var(--faint);
+}
+
+.wrap {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 28px 24px 0;
+}
+
+.doc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 26px;
+}
+
+.doc-head h1 {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.kicker {
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.lead {
+  color: var(--muted);
+  max-width: 78ch;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.doc-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.doc-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.doc-nav a:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.doc-nav a[aria-current="page"] {
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+}
+
+.doc-section {
+  margin-bottom: 34px;
+}
+
+.doc-section > h2 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-bottom: 4px;
+}
+
+.doc-section > .why {
+  color: var(--muted);
+  max-width: 88ch;
+  font-size: 13.5px;
+  margin-bottom: 14px;
+}
+
+.caption-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 14px 0 8px;
+}
+
+.caption-row h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.caption-row span {
+  color: var(--faint);
+  font-size: 12px;
+}

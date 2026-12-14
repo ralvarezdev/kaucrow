@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Memorial album, bigger album with friends and family</title>
+<script src="../assets/resources.js"></script>
+<script src="../assets/654b7f6201e7.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="../assets/7401f7f75ad3.css">
+<style>
+body{margin:0}
+button,input{font-family:'Instrument Sans',system-ui,sans-serif}
+.ctl{cursor:pointer}
+.ctl:focus-visible,.who:focus-within{outline:2px solid #F2D9A6;outline-offset:3px}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 800px; overflow: hidden; box-sizing: border-box; font-family: 'Instrument Sans', system-ui, sans-serif; color: #F6EFE2; background: radial-gradient(1px 1px at 8% 12%, rgba(255,255,255,.7) 50%, transparent 52%), radial-gradient(1px 1px at 17% 71%, rgba(255,255,255,.5) 50%, transparent 52%), radial-gradient(1.5px 1.5px at 26% 38%, rgba(255,255,255,.6) 50%, transparent 52%), radial-gradient(1px 1px at 43% 8%, rgba(255,255,255,.6) 50%, transparent 52%), radial-gradient(1.5px 1.5px at 51% 83%, rgba(255,255,255,.7) 50%, transparent 52%), radial-gradient(1px 1px at 66% 94%, rgba(255,255,255,.6) 50%, transparent 52%), radial-gradient(1.5px 1.5px at 74% 15%, rgba(255,255,255,.7) 50%, transparent 52%), radial-gradient(1px 1px at 88% 33%, rgba(255,255,255,.6) 50%, transparent 52%), radial-gradient(1px 1px at 3% 49%, rgba(255,255,255,.5) 50%, transparent 52%), radial-gradient(1px 1px at 97% 6%, rgba(255,255,255,.5) 50%, transparent 52%), radial-gradient(ellipse at 52% 46%, #222549 0%, #141733 45%, #0B0D1C 100%)">
+
+<div style="position: absolute; left: 40px; top: 190px; width: 720px; height: 520px; border-radius: 50%; pointer-events: none; transition: opacity .3s; opacity: {{ fHalo }}; background: radial-gradient(ellipse at 50% 50%, rgba(124,143,181,.30) 0%, rgba(124,143,181,0) 68%)"></div>
+<div style="position: absolute; left: 670px; top: 210px; width: 520px; height: 460px; border-radius: 50%; pointer-events: none; transition: opacity .3s; opacity: {{ mHalo }}; background: radial-gradient(ellipse at 50% 50%, rgba(235,200,130,.30) 0%, rgba(235,200,130,0) 68%)"></div>
+
+<sc-for list="{{ cards }}" as="c" hint-placeholder-count="100">
+<div style="position: absolute; {{ c.style }}"></div>
+</sc-for>
+
+<div style="position: absolute; left: 400px; top: 706px; transform: translateX(-50%); font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 30px; line-height: 1; color: #F6EFE2; pointer-events: none">Friends</div>
+<div style="position: absolute; left: 930px; top: 686px; transform: translateX(-50%); font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 30px; line-height: 1; color: #F6EFE2; pointer-events: none">Family</div>
+
+<div style="position: absolute; left: 56px; top: 44px; display: flex; flex-direction: column; gap: 6px; pointer-events: none">
+<div style="font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #B9B7CC">Remembering</div>
+<div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 64px; line-height: 1; color: #F6EFE2">[NAME]</div>
+<div style="font-size: 15px; letter-spacing: .14em; color: #B9B7CC">[YEAR] – [YEAR]</div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; top: 52px; display: flex; justify-content: center; gap: 10px">
+<sc-for list="{{ chips }}" as="ch" hint-placeholder-count="3">
+<button type="button" class="ctl" aria-pressed="{{ ch.on }}" sc-camel-on-click="{{ ch.pick }}" style="height: 44px; padding: 0 22px; border-radius: 999px; font-size: 15px; font-weight: 500; {{ ch.style }}">{{ ch.label }}</button>
+</sc-for>
+</div>
+
+<button type="button" class="ctl" sc-camel-on-click="{{ openAdd }}" style="position: absolute; right: 56px; top: 52px; height: 44px; padding: 0 24px; border-radius: 999px; border: 1px solid #F2D9A6; background: transparent; color: #F2D9A6; font-size: 15px; font-weight: 500">Add a photo</button>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 28px; text-align: center; font-size: 13px; letter-spacing: .06em; color: #A9A8BC; pointer-events: none">Scroll to zoom in · Drag to look around · Zoom in and the photos open up</div>
+
+<sc-if value="{{ adding }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; width: 1280px; height: 800px; background: rgba(8,9,20,.78); display: flex; align-items: center; justify-content: center">
+<div style="width: 480px; box-sizing: border-box; padding: 32px; background: #171A36; border: 1px solid rgba(246,239,226,.2); display: flex; flex-direction: column; gap: 20px">
+<div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 34px; line-height: 1.1; color: #F6EFE2">Add a photo of [NAME]</div>
+<label style="position: relative; height: 120px; border: 1px dashed rgba(246,239,226,.5); display: flex; align-items: center; justify-content: center; font-size: 15px; color: #D8D6E6; cursor: pointer">Choose a photo from your device
+<input type="file" accept="image/*" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer">
+</label>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="padding: 0; margin-bottom: 10px; font-size: 13px; color: #D8D6E6">Which group are you in?</legend>
+<div style="display: flex; gap: 12px">
+<label class="who" style="flex: 1; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border: 1px solid rgba(246,239,226,.4); font-size: 15px; cursor: pointer; background: {{ friendBg }}; color: {{ friendFg }}"><input type="radio" name="who" value="friends" checked="{{ whoFriends }}" sc-camel-on-change="{{ chooseFriends }}">Friends</label>
+<label class="who" style="flex: 1; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border: 1px solid rgba(246,239,226,.4); font-size: 15px; cursor: pointer; background: {{ familyBg }}; color: {{ familyFg }}"><input type="radio" name="who" value="family" checked="{{ whoFamily }}" sc-camel-on-change="{{ chooseFamily }}">Family</label>
+</div>
+</fieldset>
+<div style="display: flex; justify-content: flex-end; gap: 12px">
+<button type="button" class="ctl" sc-camel-on-click="{{ closeAdd }}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(246,239,226,.4); background: transparent; color: #F6EFE2; font-size: 15px">Cancel</button>
+<button type="button" class="ctl" sc-camel-on-click="{{ submit }}" style="height: 44px; padding: 0 22px; border-radius: 999px; border: 0; background: #F2D9A6; color: #1A1530; font-size: 15px; font-weight: 500">Add to the album</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:800}}">
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+let seed = 20241015;
+const rnd = () => {
+seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+const cool = ['#7C8FB5', '#8E7FA8', '#A6B8A0', '#D9B8A8', '#C9A27A'];
+const warm = ['#E3B77C', '#D9A28A', '#EBCB8B', '#C98B7B', '#D4A373'];
+const make = (g, n, cx, cy, rx, ry, tones) => {
+const out = [];
+let guard = 0;
+while (out.length < n && guard++ < 4000) {
+const a = rnd() * Math.PI * 2;
+const r = Math.sqrt(rnd());
+const x = cx + Math.cos(a) * r * rx;
+const y = cy + Math.sin(a) * r * ry;
+if (y < 120 || y > 690) continue;
+if (x < 460 && y < 200) continue;
+if (x > 1080 && y < 120) continue;
+const w = 20 + rnd() * 30;
+out.push({ g, x: Math.round(x - w / 2), y: Math.round(y), w: Math.round(w), h: Math.round(w * (0.75 + rnd() * 0.5)), rot: Math.round((rnd() - 0.5) * 16), tone: tones[Math.floor(rnd() * tones.length)], d: (w - 20) / 30, fresh: false });
+}
+return out;
+};
+this.cards = make('friends', 72, 400, 440, 340, 240, cool).concat(make('family', 30, 930, 430, 240, 210, warm));
+this.state = { filter: 'all', adding: false, who: 'friends', extras: [] };
+this.rnd = rnd;
+}
+renderVals() {
+const st = this.state;
+const all = this.cards.concat(st.extras);
+const cards = all.map((c) => {
+const on = st.filter === 'all' || st.filter === c.g;
+const base = c.fresh ? 1 : 0.4 + 0.5 * c.d;
+const style = 'left:' + c.x + 'px;top:' + c.y + 'px;width:' + c.w + 'px;height:' + c.h + 'px;transform:rotate(' + c.rot + 'deg);box-sizing:border-box;background:' + c.tone + ';border:2px solid #E9E4D8;transition:opacity .3s;opacity:' + (on ? base : 0.08) + ';' + (c.d < 0.25 && !c.fresh ? 'filter:blur(1px);' : '') + (c.fresh ? 'box-shadow:0 0 28px rgba(242,217,166,.7);' : '');
+return { style };
+});
+const mk = (id, label) => ({
+label,
+on: st.filter === id,
+style: st.filter === id ? 'border: 1px solid #F2D9A6; background: #F2D9A6; color: #1A1530;' : 'border: 1px solid rgba(246,239,226,.45); background: rgba(14,16,32,.6); color: #F6EFE2;',
+pick: () => this.setState({ filter: id })
+});
+return {
+cards,
+chips: [mk('all', 'Everyone'), mk('friends', 'Friends'), mk('family', 'Family')],
+fHalo: st.filter === 'family' ? 0.15 : 1,
+mHalo: st.filter === 'friends' ? 0.15 : 1,
+adding: st.adding,
+whoFriends: st.who === 'friends',
+whoFamily: st.who === 'family',
+friendBg: st.who === 'friends' ? '#F2D9A6' : 'transparent',
+friendFg: st.who === 'friends' ? '#1A1530' : '#F6EFE2',
+familyBg: st.who === 'family' ? '#F2D9A6' : 'transparent',
+familyFg: st.who === 'family' ? '#1A1530' : '#F6EFE2',
+chooseFriends: () => this.setState({ who: 'friends' }),
+chooseFamily: () => this.setState({ who: 'family' }),
+openAdd: () => this.setState({ adding: true }),
+closeAdd: () => this.setState({ adding: false }),
+submit: () => {
+const fam = st.who === 'family';
+const cx = fam ? 930 : 400;
+const cy = fam ? 430 : 440;
+const card = { g: st.who, x: cx + Math.round((this.rnd() - 0.5) * 120), y: cy + Math.round((this.rnd() - 0.5) * 100), w: 56, h: 44, rot: -3, tone: '#EBC77D', d: 1, fresh: true };
+this.setState({ extras: st.extras.concat([card]), adding: false });
+}
+};
+}
+}
+</script>
+
+
+</body></html>

@@ -1,0 +1,10 @@
+
+body{margin:0}
+button,input,textarea{font-family:'Work Sans',system-ui,sans-serif}
+.frame{padding:0;cursor:pointer}
+.frame:hover{filter:brightness(1.1)}
+.frame:focus-visible,.ctl:focus-visible{outline:3px solid #F3E3C3;outline-offset:3px}
+.ctl{cursor:pointer}
+.ctl:disabled{opacity:.35;cursor:default}
+.field{width:100%;box-sizing:border-box;background:#FFFBF1;color:#2B1D15;border:1px solid #9C8467;border-radius:4px;padding:12px 14px;font-size:15px}
+.field:focus-visible{outline:2px solid #2B1D15;outline-offset:2px}
