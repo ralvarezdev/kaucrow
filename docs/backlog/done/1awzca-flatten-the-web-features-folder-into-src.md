@@ -7,3 +7,5 @@ topics:
     - layout
 ---
 Flattened `web/src/features/` by moving `album`, `radio` and `scenes` directly under `web/src/` and updating imports, `AGENTS.md`, `README.md` and `README.es.md`.
+
+Done 2026-12-14 in `940be9a`.
