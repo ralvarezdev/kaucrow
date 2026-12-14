@@ -14,11 +14,11 @@ body{margin:0}
 </helmet>
 <div style="width: {{ size }}px; height: {{ size }}px">
 <button type="button" aria-label="[NAME]'s crow. Press to make it caw" sc-camel-on-click="{{ onCaw }}" sc-camel-on-mouse-move="{{ onLook }}" sc-camel-on-mouse-leave="{{ onLeave }}" style="display: block; width: {{ size }}px; height: {{ size }}px; padding: 0; border: 0; background: transparent; cursor: pointer; line-height: 0">
-<svg aria-hidden="true" width="{{ size }}" height="{{ size }}" sc-camel-view-box="0 0 48 48" shape-rendering="crispEdges">
+<svg aria-hidden="true" sc-camel-width="{{ size }}" sc-camel-height="{{ size }}" sc-camel-view-box="0 0 48 48" shape-rendering="crispEdges">
 <sc-if value="{{ plateOn }}" hint-placeholder-val="{{ true }}"><rect x="0" y="0" width="48" height="48" fill="#FFF1E8"></rect></sc-if>
-<g transform="{{ hopT }}">
-<sc-for list="{{ baseR }}" as="r" hint-placeholder-count="140"><rect x="{{ r.x }}" y="{{ r.y }}" width="{{ r.w }}" height="{{ r.h }}" fill="{{ r.f }}"></rect></sc-for>
-<sc-for list="{{ dynR }}" as="r" hint-placeholder-count="20"><rect x="{{ r.x }}" y="{{ r.y }}" width="{{ r.w }}" height="{{ r.h }}" fill="{{ r.f }}"></rect></sc-for>
+<g sc-camel-transform="{{ hopT }}">
+<sc-for list="{{ baseR }}" as="r" hint-placeholder-count="140"><rect sc-camel-x="{{ r.x }}" sc-camel-y="{{ r.y }}" sc-camel-width="{{ r.w }}" sc-camel-height="{{ r.h }}" sc-camel-fill="{{ r.f }}"></rect></sc-for>
+<sc-for list="{{ dynR }}" as="r" hint-placeholder-count="20"><rect sc-camel-x="{{ r.x }}" sc-camel-y="{{ r.y }}" sc-camel-width="{{ r.w }}" sc-camel-height="{{ r.h }}" sc-camel-fill="{{ r.f }}"></rect></sc-for>
 </g>
 </svg>
 </button>

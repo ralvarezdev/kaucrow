@@ -23,8 +23,8 @@
 <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 800px; pointer-events: none; transition: transform .25s ease-out; transform: {{ midT }}">
 <svg aria-hidden="true" width="1280" height="800" sc-camel-view-box="0 0 1280 800" style="position: absolute; left: 0; top: 0">
 <g stroke="rgba(242,217,166,0.22)" stroke-width="1" fill="none" stroke-dasharray="2 5">
-<path d="{{ line1 }}"></path>
-<path d="{{ line2 }}"></path>
+<path sc-camel-d="{{ line1 }}"></path>
+<path sc-camel-d="{{ line2 }}"></path>
 </g>
 </svg>
 <sc-for list="{{ midItems }}" as="c" hint-placeholder-count="8">
