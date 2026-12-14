@@ -119,7 +119,7 @@ Spend tokens where they buy accuracy. Cut what persists (context, cache, always-
 
 Full guide: invoke the token-economy skill.
 
-## repo-tooling-architect v1.10.0
+## repo-tooling-architect v1.11.0
 
 Repo-root tooling: `.editorconfig`, `.gitignore`, version pins, task runner, minimal pre-commit, env files, Renovate, agent instructions.
 
@@ -128,6 +128,7 @@ Repo-root tooling: `.editorconfig`, `.gitignore`, version pins, task runner, min
 - Always include `.editorconfig` and `.gitignore`; trim `.gitignore` per language from github/gitignore. Local-only exclusions go in `.git/info/exclude` or `~/.gitignore_global`.
 - Add curated agent ignore files for committed noise (lockfiles, vendor, caches, build outputs) while keeping manifests readable: `.geminiignore` (Gemini CLI / Antigravity), `.ignore` (OpenCode, alongside `.gitignore`), and `permissions.deny` `Read(...)` rules (Claude Code has no `.claudeignore`).
 - Pin tools in one committed file, `mise.toml` by default (`.prototools` alternative); CI installs the same versions.
+- Asset/validation scripts and tests use declared project packages (`sharp`, `resvg`, `archiver`, `libxml2-wasm`) instead of unpinned host binaries (`magick`, `zip`, `xmllint`), and never silently skip checks when a library validator exists.
 - Skip a task runner for single-language projects; add one for multi-language, multi-service or many multi-step commands. Task (`Taskfile.yml`) is the default, just (`justfile`) the alternative, one per repo.
 - Task names: `module[:submodule...]:verb[:target|mode]`, verb after the module, env and service as targets, unprefixed only for repo-wide entry points (grammar in `TASKFILE.md`). Stay flat until a module has 5+ tasks.
 - One modernise linter per language, committed at the root and run by `lint` and CI: golangci-lint with `modernize` plus `go fix -diff`, ruff with `UP`/`FURB`, Biome or oxlint for TS/JS. `tsc --noEmit` is `typecheck`, never `lint`.
@@ -174,7 +175,7 @@ Invoke the full skill when: the user says "adhd mode" or invokes /adhd-mode, or 
 
 Full guide: invoke the adhd-mode skill.
 
-## test-designer v1.1.1
+## test-designer v1.3.0
 
 Test suite design: logic tests separated from e2e tests, no time-based waiting, injectable clocks, readiness-gated e2e, redundancy pruning, flake triage.
 
@@ -187,6 +188,7 @@ Test suite design: logic tests separated from e2e tests, no time-based waiting, 
 - Mock only at system boundaries; prefer in-memory fakes over call-counting mocks.
 - Prove each rule once, at the lowest tier. Delete tautological tests (mock-call asserts, expected values computed by the code under test), merge near-duplicates into table-driven cases, skip logic-free code.
 - Triage a flake before touching it: hidden wait, shared state, ambient time, real race, environment.
+- Audit by signal before cutting: cases per tier, call-count asserts, mocks of own or framework modules, sleeps, opt-in suites, repeated titles. Delete mirror tests first, then move tiers, then merge.
 
 ### Hard constraints
 - No retry or raised timeout to hide an undiagnosed flake; a retry needs a tracked owner and deadline.
@@ -197,7 +199,7 @@ Invoke the full skill when: designing or splitting a test suite, a test sleeps o
 
 Full guide: invoke the test-designer skill.
 
-## comment-hygiene v0.1.2
+## comment-hygiene v0.3.3
 
 Audit overlong comments and docstrings in Go, Python and TypeScript. Report first, edit after approval.
 
@@ -207,7 +209,8 @@ Audit overlong comments and docstrings in Go, Python and TypeScript. Report firs
 - Never flag directives (`//go:build`, `//nolint`, `# noqa`, `# type:`, `// @ts-`, `/// <reference`, `//#region`), license or SPDX headers, code fences, or generated and vendored trees.
 - A comment explains why. If it narrates what the next line does, delete it or rename the symbol.
 - Reflow, do not shred: a long run that is one sentence is rewrapped, not split into a word ladder.
-- A comment longer than a screen is a document: move it to `docs/` or an ADR and leave a one-line pointer.
+- A comment over ~2000 chars or 30 lines is a document: extract it to `docs/` or an ADR and leave a one-line pointer. Do not condense it in place; shorter findings are condensed.
+- Never move a contract: `Args`/`Returns`/`Raises`, a package doc's invariants, or a docstring a tool prints (`argparse(description=__doc__)`). Move the rationale, keep the contract.
 - Write the report to the OS temp dir as `comment-report-<timestamp>.md`, never into the repo unless asked.
 
 ### Hard constraints
