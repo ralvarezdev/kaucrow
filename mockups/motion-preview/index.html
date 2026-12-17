@@ -43,7 +43,7 @@ h2 small{display:block;font:400 14px "Instrument Sans";color:var(--muted);margin
 .star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d,4s) ease-in-out infinite;animation-delay:var(--s,0s)}
 @keyframes twinkle{50%{opacity:.25}}
 .badge{position:absolute;left:10px;bottom:10px;z-index:30;font:12px "JetBrains Mono",monospace;background:#000a;color:#fff;padding:3px 9px;border-radius:99px;pointer-events:none}
-/* ---------- splash ---------- */
+/* splash */
 .splash{position:absolute;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:14px;background:#0b0d1c;transition:opacity .6s ease}
 .splash.clear{background:transparent}
 .splash.out{opacity:0;pointer-events:none}
@@ -65,7 +65,7 @@ h2 small{display:block;font:400 14px "Instrument Sans";color:var(--muted);margin
 .develop .p img{animation:dev 1.9s ease-out both;animation-delay:calc(var(--i)*110ms)}
 .develop .p{animation:fadein 1.1s ease-out both;animation-delay:calc(var(--i)*110ms)}
 @keyframes dev{from{filter:blur(16px) grayscale(1) brightness(.55);scale:1.06}}
-/* ---------- scene entrances (B2) ---------- */
+/* scene entrances (B2) */
 .enter .p{animation-delay:calc(var(--i)*70ms);animation-fill-mode:both}
 .enter[data-ent=night-sky] .p{animation-name:e-night;animation-duration:1.4s;animation-timing-function:var(--ease-out)}
 .enter[data-ent=gallery] .p{transform-origin:50% 0;animation-name:e-gallery;animation-duration:1.5s}
@@ -78,11 +78,11 @@ h2 small{display:block;font:400 14px "Instrument Sans";color:var(--muted);margin
 @keyframes e-grow{from{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}}
 @keyframes e-pop{from{opacity:0;transform:scale(.8)}}
 .fadeonly.enter .p{animation:fadein .6s both!important}
-/* ---------- B (switch) ---------- */
+/* B (switch) */
 .layer{position:absolute;inset:0;transition:opacity .5s ease}
 .layer.in{opacity:0}
 .loadtxt{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font:13px "JetBrains Mono",monospace;z-index:25}
-/* ---------- lightbox (C1/C2) ---------- */
+/* lightbox (C1/C2) */
 .thumbs{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:3%;padding:5%;align-content:center}
 .thumbs button{border:0;padding:0;background:none;cursor:pointer;aspect-ratio:1;border-radius:6px;overflow:hidden}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
@@ -102,17 +102,17 @@ h2 small{display:block;font:400 14px "Instrument Sans";color:var(--muted);margin
 @keyframes slide-r{from{opacity:0;translate:46px 0}}
 @keyframes slide-l{from{opacity:0;translate:-46px 0}}
 .step .fig img.full{animation:fadein .5s ease-out both}
-/* ---------- hover (C3) ---------- */
+/* hover (C3) */
 .row{position:absolute;inset:0;display:flex;gap:4%;align-items:center;justify-content:center;padding:0 6%}
 .fr{flex:1;aspect-ratio:4/5;padding:6px;background:#f4eee2;border-radius:6px;box-shadow:0 4px 10px #0006;cursor:pointer}
 .fr img{width:100%;height:100%;object-fit:cover;display:block}
 .lift .fr{transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out)}
 .lift .fr:hover{transform:translateY(-8px) scale(1.04);box-shadow:0 18px 28px #000a}
-/* ---------- idle (C4) ---------- */
+/* idle (C4) */
 .idle .p{animation:float var(--fd,8s) ease-in-out infinite;animation-delay:var(--fs,0s)}
 @keyframes float{0%,100%{transform:rotate(var(--r)) translate(0,0)}50%{transform:rotate(calc(var(--r) + .7deg)) translate(2px,-5px)}}
 .idle .star{animation-duration:calc(var(--d)*.8)}
-/* ---------- camera glide (C5) ---------- */
+/* camera glide (C5) */
 .cam .world{transition:transform 1.3s var(--ease-out)}
 .cam .p{transition:transform 1s var(--ease-out),opacity .8s}
 .cp{cursor:pointer}
@@ -121,7 +121,7 @@ svg.line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 svg.line path{fill:none;stroke:rgba(242,217,166,.55);stroke-width:1.2;stroke-dasharray:4 5}
 .cam svg.line path.draw{animation:draw 1.2s ease-out both}
 @keyframes draw{from{stroke-dashoffset:200;stroke-dasharray:200 200;opacity:.2}to{stroke-dasharray:4 5}}
-/* ---------- header demo (D2/D3) ---------- */
+/* header demo (D2/D3) */
 .hd{position:absolute;left:5%;top:7%;display:flex;gap:14px;align-items:center}
 .hd .crow{width:78px;height:78px}
 .hd .t{display:grid;gap:2px}
@@ -148,7 +148,7 @@ svg.line path{fill:none;stroke:rgba(242,217,166,.55);stroke-width:1.2;stroke-das
 table.tok{border-collapse:collapse;font:12.5px "JetBrains Mono",monospace;width:100%}
 table.tok td,table.tok th{padding:5px 8px;border-bottom:1px solid #ffffff1a;text-align:left;color:var(--muted)}
 table.tok th{color:var(--ink);font-weight:500}
-/* ---------- reduced motion simulation ---------- */
+/* reduced motion simulation */
 body.rm .p,body.rm .star,body.rm .glow,body.rm .crow .eye,body.rm .splash p{animation:none!important}
 body.rm .enter .p,body.rm .develop .p,body.rm .fadein .p{animation:fadein .6s both!important}
 body.rm .develop .p img{animation:none!important}
@@ -233,14 +233,14 @@ const full=n=>`../../web/public/photos/javier-${pad(n)}.webp`;
 const rng=(a=1)=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 
-/* ---- reduced motion ---- */
+/* reduced motion */
 const rm=$('#rm'); rm.checked=matchMedia('(prefers-reduced-motion: reduce)').matches; document.body.classList.toggle('rm',rm.checked);
 rm.onchange=()=>{document.body.classList.toggle('rm',rm.checked);mounts.forEach(m=>m())};
 
-/* ---- timers per stage ---- */
+/* timers per stage */
 function seq(st,steps){(st._t||[]).forEach(clearTimeout);st._t=steps.map(([ms,fn])=>setTimeout(fn,ms))}
 
-/* ---- builders ---- */
+/* builders */
 function item(n,o={}){
   const {x,y,w,ar=1.2,r=0,i=0,bw=0,bc='#f4eee2',op=1,blur=0,rad=4,z=1,dx=0,dy=0,shadow=false,cls='',extra=''}=o;
   return `<div class="p ${cls}" data-n="${n}" style="left:${x}%;top:${y}%;width:${w}%;aspect-ratio:1/${ar};--r:${r}deg;--i:${i};--dx:${dx}%;--dy:${dy}%;--op:${op};z-index:${z};padding:${bw}px;background:${bc};border-radius:${rad}px;${shadow?'box-shadow:0 8px 18px rgba(0,0,0,.35);':''}${blur?`filter:blur(${blur}px);`:''}${extra}"><img src="${thumb(n)}" alt="" style="border-radius:${Math.max(0,rad-bw)}px"></div>`;
@@ -271,7 +271,7 @@ const SCENE_IDS=Object.keys(SCENES);
 function sceneEl(id,{enter=false,mode=''}={}){
   const s=SCENES[id];const d=document.createElement('div');d.className='scene'+(enter?' enter':'');d.dataset.ent=id;d.style.background=s.bg;d.innerHTML=s.html();return d}
 
-/* ---- splash ---- */
+/* splash */
 const crowSvg=`<svg class="crow" viewBox="0 0 48 48" shape-rendering="crispEdges" aria-hidden="true"><path d="${BODY_PATH}" fill="#fff1e8"/><path d="${OUTLINE_PATH}" fill="#000"/><rect class="eye" x="19" y="18" width="2" height="2" fill="#000"/></svg>`;
 const splash=(extra='',clear=false)=>`<div class="splash${clear?' clear':''}">${extra}${crowSvg}<p>Hanging the photos…</p><div class="bar"></div></div>`;
 const barOn=id=>{const c=$(`[data-bar="${id}"]`);return c&&c.checked};
@@ -290,7 +290,7 @@ const demos={
 /* A progress-line checkboxes */
 $$('[data-bar]').forEach(c=>c.onchange=()=>demos[c.dataset.bar]($('#'+c.dataset.bar)));
 
-/* ---- B: switching ---- */
+/* B: switching */
 (function(){
   const st=$('#Bstage');let mode='b1',cur=null,busy=false;
   $('#Bscenes').innerHTML=SCENE_IDS.map(id=>`<button data-s="${id}">${SCENES[id].label}</button>`).join('');
@@ -318,7 +318,7 @@ $$('[data-bar]').forEach(c=>c.onchange=()=>demos[c.dataset.bar]($('#'+c.dataset.
   demos.B=()=>{busy=false;cur=null;st.innerHTML='';st.style.background='#0b0d1c';const l=document.createElement('div');l.className='layer';l.appendChild(sceneEl('night-sky'));st.appendChild(l);cur='night-sky';mark()};
 })();
 
-/* ---- C1/C2 lightbox ---- */
+/* C1/C2 lightbox */
 demos.C12=function(st){
   const list=[3,7,11,15,2,18,24,29];let idx=0,tm;
   st.innerHTML=`<div class="scene" style="background:#0b0d1c"><div class="thumbs">${list.map((n,i)=>`<button data-i="${i}"><img src="${thumb(n)}" alt=""></button>`).join('')}</div></div>
@@ -336,18 +336,18 @@ demos.C12=function(st){
   st.onclick=e=>{const t=e.target.closest('.thumbs button');if(t)return open(+t.dataset.i);if(e.target.closest('.nav.l'))return step(-1);if(e.target.closest('.nav.r'))return step(1);if(!e.target.closest('.fig'))close()};
   st.tabIndex=0;st.onkeydown=e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
 };
-/* ---- C3 ---- */
+/* C3 */
 demos.C3=function(st){
   st.innerHTML=`<div class="scene" style="background:#120c08"><div class="row">${[4,9,13,19,26].map(n=>`<div class="fr"><img src="${thumb(n)}" alt=""></div>`).join('')}</div></div>`;
   const c=$('#c3');const sync=()=>st.classList.toggle('lift',c.checked);sync();c.onchange=sync;
 };
-/* ---- C4 ---- */
+/* C4 */
 demos.C4=function(st){
   st.innerHTML=`<div class="scene" style="background:#0b0d1c">${SCENES['night-sky'].html()}</div>`;
   $$('.p',st).forEach((p,i)=>{p.style.setProperty('--fd',(7+(i*1.3)%4)+'s');p.style.setProperty('--fs',(-i*1.7)+'s')});
   const c=$('#c4');const sync=()=>st.classList.toggle('idle',c.checked);sync();c.onchange=sync;
 };
-/* ---- C5 ---- */
+/* C5 */
 demos.C5=function(st){
   const pts=[[18,22],[42,14],[66,24],[82,48],[62,70],[36,66],[16,60],[48,44]];const nums=[5,8,12,16,23,27,31,36];let f=7,prev=7;
   const html=()=>`<div class="scene" style="background:#0b0d1c"><div class="world">${stars(60,5)}<svg class="line" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="ln" vector-effect="non-scaling-stroke" d=""/></svg>${pts.map(([x,y],i)=>item(nums[i],{x:x-6,y:y-6,w:12,ar:1.15,bw:3,bc:'#f1ece0',rad:4,i,cls:'cp'+(i===f?' focus':''),extra:'cursor:pointer;'})).join('')}</div></div>`;
@@ -364,7 +364,7 @@ demos.C5=function(st){
   c.onchange=sync;st.classList.toggle('cam',c.checked);apply(false);
   st.onclick=e=>{const el=e.target.closest('.cp');if(!el)return;const i=$$('.cp',st).indexOf(el);if(i===f)return;prev=f;f=i;apply(true)};
 };
-/* ---- D2/D3 ---- */
+/* D2/D3 */
 demos.D2=function(st){
   const phrases=['A placeholder phrase, one of the album’s own lines.','Another phrase fades in, with a small rise.'];let pi=0;
   st.classList.remove('stag','hop');void st.offsetWidth;
@@ -375,7 +375,7 @@ demos.D2=function(st){
   seq(st,[[1800,tick],[5300,tick],[8800,tick],[12300,tick]]);
 };
 $('#hopbtn').onclick=()=>{const st=$('#D2');st.classList.remove('hop');void st.offsetWidth;st.classList.add('hop')};
-/* ---- D1 ---- */
+/* D1 */
 demos.D1=function(st){
   st.classList.remove('go');
   st.innerHTML=`<div class="scene" style="background:#0b0d1c"><div class="rail" style="top:16%"><div class="ball cur" style="background:#b9b7cc"></div></div><div class="rail" style="top:60%"><div class="ball new"></div></div>
@@ -384,7 +384,7 @@ demos.D1=function(st){
   setTimeout(()=>st.classList.add('go'),500);
 };
 
-/* ---- wiring ---- */
+/* wiring */
 const ids=['A0','A1','A2','A3','B','C12','C3','C4','C5','D2','D1'];
 ids.forEach(id=>{const st=$('#'+(id==='B'?'Bstage':id)),run=()=>demos[id](st);mounts.push(run);
   const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){run();io.disconnect()}},{threshold:.5});io.observe(st)});

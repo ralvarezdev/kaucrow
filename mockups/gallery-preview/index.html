@@ -135,7 +135,7 @@ function panzoom(stage,world,{min=.3,max=4,fit}){
 const mk=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild};
 const stars=(n,seed,w,h)=>{const r=rng(seed);let o='';for(let i=0;i<n;i++){const z=r()*2+1;o+=`<i class="star" style="left:${r()*w}px;top:${r()*h}px;width:${z}px;height:${z}px;opacity:${.3+r()*.7}"></i>`}return o};
 
-/* ================= 1 · constellation field ================= */
+/* 1 · constellation field */
 function mountCF(st){
   st.innerHTML='';st.classList.add('cf');
   const W=2400,H=1500,world=mk(`<div class="world" style="width:${W}px;height:${H}px"></div>`);st.appendChild(world);
@@ -157,7 +157,7 @@ function mountCF(st){
   st.insertAdjacentHTML('beforeend','<span class="tag">drag · wheel zoom · click flies in · click again opens</span>');
 }
 
-/* ================= 2 · memory sphere ================= */
+/* 2 · memory sphere */
 function mountSphere(st){
   const gen=st._gen=(st._gen||0)+1;st.innerHTML='';st.classList.add('sph');
   const globe=mk('<div class="globe"></div>');st.appendChild(globe);
@@ -184,7 +184,7 @@ function mountSphere(st){
   st.insertAdjacentHTML('beforeend','<span class="tag">drag to spin · click brings a photo forward · click again opens</span>');
 }
 
-/* ================= 3 · overview grid (Hyprland) ================= */
+/* 3 · overview grid (Hyprland) */
 function mountGrid(st){
   const gen=st._gen=(st._gen||0)+1;st.innerHTML='';st.classList.add('wm');
   st.insertAdjacentHTML('beforeend',`<div class="bar"><i class="a"></i><i></i><i></i><i></i><i></i><span>kaucrow · 2005 – 2026</span><span id="gpos"></span></div><div class="tiles"></div><div class="hintbar">h j k l / arrows move · enter opens · hover selects</div>`);
@@ -201,7 +201,7 @@ function mountGrid(st){
   addEventListener('keydown',key);
 }
 
-/* ================= 4 · gallery corridor ================= */
+/* 4 · gallery corridor */
 function mountHall(st){
   const gen=st._gen=(st._gen||0)+1;st.innerHTML='';st.classList.add('hall3d');
   const hall=mk('<div class="hall"></div>');st.appendChild(hall);
@@ -226,7 +226,7 @@ function mountHall(st){
   goal=0;setTimeout(()=>{goal=STEP*1.6},300);
 }
 
-/* ================= 5 · pile on the table ================= */
+/* 5 · pile on the table */
 function mountTable(st){
   st.innerHTML='';st.classList.add('tbl');
   const W=2200,H=1400,world=mk(`<div class="world" style="width:${W}px;height:${H}px"></div>`);st.appendChild(world);
@@ -243,7 +243,7 @@ function mountTable(st){
   st.insertAdjacentHTML('beforeend','<span class="tag">drag to pan · wheel zoom · hover lifts · click picks up · click again opens</span>');
 }
 
-/* ================= 6 · stained-glass crow ================= */
+/* 6 · stained-glass crow */
 function mountGlass(st){
   st.innerHTML='';st.classList.add('glass');
   st.insertAdjacentHTML('beforeend','<div class="tag" style="z-index:30">cutting the crow…</div>');
@@ -304,7 +304,7 @@ function mountGlass(st){
   const fitBox=()=>{const sw=st.clientWidth,sh=st.clientHeight,ar=GW/GH;let h=sh*.96,w=h*ar;if(w>sw*.96){w=sw*.96;h=w/ar}canvas.style.cssText=`position:absolute;left:${(sw-w)/2}px;top:${(sh-h)/2}px;width:${w}px;height:${h}px`};fitBox();
 }
 
-/* ---------- tabs ---------- */
+/* tabs */
 const TABS=[
  {id:'cf',n:'1',label:'Constellation field',tag:'recommended',mount:mountCF,
   blurb:'Every photo is a point in one large night sky: near ones sharp, far ones small and dim, dashed constellation lines linking neighbours. Drift with the mouse, zoom, click to fly in.',
