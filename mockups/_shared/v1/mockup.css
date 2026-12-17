@@ -1,7 +1,7 @@
 /* Shared mockup chrome: desktop/phone frames, controls, phone sheets, components, notes, gallery (v1, 2026-12-14).
    Linked after tokens.css and before a round.css. */
 
-/* ---------- generic mockup controls ---------- */
+/* generic mockup controls */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -172,7 +172,7 @@
   height: 13px;
 }
 
-/* ---------- desktop frame ---------- */
+/* desktop frame */
 .frame-scroll {
   overflow-x: auto;
   padding: 2px 2px 14px;
@@ -447,7 +447,7 @@
   margin-right: 2px;
 }
 
-/* ---------- phone frame ---------- */
+/* phone frame */
 .phones {
   display: flex;
   flex-wrap: wrap;
@@ -819,7 +819,7 @@
   flex: 1;
 }
 
-/* ---------- components page ---------- */
+/* components page */
 .swatch-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
