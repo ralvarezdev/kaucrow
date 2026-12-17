@@ -146,3 +146,8 @@ tasks:
       - 'test -n "$CLOUDFLARE_API_TOKEN$CLOUDFLARE_API_TOKEN_FILE" -a -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "Set CLOUDFLARE_API_TOKEN_FILE (or CLOUDFLARE_API_TOKEN) and CLOUDFLARE_ACCOUNT_ID in .env (see .env.example)"; exit 1; }'
       - task: ci
       - node web/scripts/deploy.mjs
+
+  test:capped:
+    desc: Run the suite under a memory, swap and CPU ceiling
+    cmds:
+      - systemd-run --user --scope -q -p MemoryMax={{.TEST_MEM | default "4G"}} -p MemorySwapMax={{.TEST_SWAP | default "1G"}} -p CPUQuota={{.TEST_CPU | default "200%"}} -- task test
