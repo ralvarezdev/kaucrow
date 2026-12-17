@@ -23,3 +23,13 @@ Files (5):
 - `web/src/album/components/SceneSwitcher.module.css`
 - `web/src/album/components/SceneSwitcher.tsx`
 - `web/src/album/components/SupportDialog.module.css`
+
+## Status 2026-12-17
+
+- committed since the note was written: 0 of 5 file(s)
+- still uncommitted in the tree: 5 file(s)
+  - `mockups/cosmos-preview/index.html`
+  - `mockups/cosmos-preview/main.ts`
+  - `web/src/album/components/SceneSwitcher.module.css`
+  - `web/src/album/components/SceneSwitcher.tsx`
+  - `web/src/album/components/SupportDialog.module.css`
