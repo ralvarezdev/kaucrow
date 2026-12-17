@@ -26,10 +26,12 @@ Files (5):
 
 ## Status 2026-12-17
 
-- committed since the note was written: 0 of 5 file(s)
+- separator-cleanup files committed since the note: 0 of 5
 - still uncommitted in the tree: 5 file(s)
   - `mockups/cosmos-preview/index.html`
   - `mockups/cosmos-preview/main.ts`
   - `web/src/album/components/SceneSwitcher.module.css`
   - `web/src/album/components/SceneSwitcher.tsx`
   - `web/src/album/components/SupportDialog.module.css`
+- test caps in this repo: 
+  - f65cb97 chore(test): add a capped test wrapper
