@@ -12,13 +12,13 @@ version = 2
 
 [[skills]]
   name = "react-architect"
-  version = "1.3.0"
+  version = "1.5.0"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
 [[skills]]
   name = "repo-tooling-architect"
-  version = "1.11.0"
+  version = "1.14.1"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
@@ -36,7 +36,7 @@ version = 2
 
 [[skills]]
   name = "rsk-guide"
-  version = "0.5.6"
+  version = "0.6.0"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
@@ -54,7 +54,7 @@ version = 2
 
 [[skills]]
   name = "test-designer"
-  version = "1.6.1"
+  version = "1.8.1"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
@@ -83,26 +83,26 @@ version = 2
   transport = "registry"
 
 [[skills]]
-  name = "web-app-reviewer"
-  version = "1.2.0"
+  name = "app-reviewer"
+  version = "2.0.0"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
 [[skills]]
-  name = "web-app-planner"
-  version = "1.0.0"
+  name = "app-planner"
+  version = "2.0.0"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
 [[skills]]
   name = "ui-ux-architect"
-  version = "1.4.0"
+  version = "1.5.0"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
 [[skills]]
   name = "mockup-architect"
-  version = "1.3.0"
+  version = "1.4.0"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
