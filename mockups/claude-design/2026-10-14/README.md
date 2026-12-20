@@ -3,7 +3,7 @@
 - **status:** shipped
 - **question:** What should the memorial album look like as a generated design canvas?
 - **related:** none
-- **pages:** `memorial-album.html` (gallery), `boards/` (9 board pages), `assets/` (shared extracted payloads), `memorial-album-mockups.zip` (original export).
+- **pages:** `memorial-album.html` (gallery), `boards/` (9 board pages), `assets/` (shared extracted payloads).
 - **variants:** generated boards.
 - **verified:** static check on the round; the original 2 MB canvas is compressed by extracting shared assets.
 - **supersedes:** none
