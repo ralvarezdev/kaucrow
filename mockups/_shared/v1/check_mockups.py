@@ -2,12 +2,14 @@
 """Static checker for a mockups tree or one dated round.
 
 Checks HTML parse errors, local relative links, gallery coverage, round README presence,
-duplicate asset hashes, unreferenced round files and a size report.
+the root README, duplicate asset hashes, unreferenced round files and a size report.
 
 Usage:
-  python3 scripts/check_mockups.py <mockups-root> [--round <round-dir>] [--budget-mb 50] [--json]
+  python3 scripts/check_mockups.py <mockups-root> [--round <round-dir>] [--budget-mb 50] [--baseline <file>] [--json]
 
 With --round, checks run strictly on that round; the size report still covers the root.
+With no --baseline, <mockups-root>/.check-baseline is read when it exists: one round path
+per line (comments with #), and any finding under those rounds is left out of the report.
 Exit code 1 on errors, 0 with warnings only.
 """
 
@@ -297,6 +299,10 @@ def check_tree(root: Path, round_dir: Path | None, budget_mb: float) -> dict:
                     f"{directory.relative_to(root)}/index.html: does not link {page.name}"
                 )
 
+    # Root index: mockups/README.md is the short catalogue of rounds.
+    if not (root / "README.md").exists():
+        report["errors"].append("missing root README.md")
+
     # Round README presence for new rounds; legacy rounds only warn in a whole-tree survey.
     if round_dir is not None:
         if not (round_dir / "README.md").exists():
@@ -378,6 +384,8 @@ def print_human(report: dict, budget_mb: float) -> None:
         print(f"Duplicate assets: {len(report['duplicates'])} group(s)")
         for group in report["duplicates"]:
             print(f"  {group['hash']} {human_bytes(group['size'])}: {', '.join(group['paths'])}")
+    if report.get("baseline"):
+        print(f"Baseline: {report['baseline']['ignored']} finding(s) ignored from {report['baseline']['file']}")
     if report["errors"]:
         print(f"Errors ({len(report['errors'])}):")
         for item in report["errors"]:
@@ -392,11 +400,42 @@ def print_human(report: dict, budget_mb: float) -> None:
         print("OK - no errors; review the warnings above.")
 
 
+def apply_baseline(report: dict, baseline: Path, root: Path) -> None:
+    """Drop the findings that belong to rounds listed in the baseline file."""
+    entries = []
+    for line in baseline.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            entries.append(line.removeprefix("mockups/").rstrip("/"))
+    if not entries:
+        return
+
+    def ignored(item: str) -> bool:
+        return any(item == e or item.startswith(e + "/") or item.startswith(e + ":") for e in entries)
+
+    before = len(report["errors"]) + len(report["warnings"])
+    report["errors"] = [e for e in report["errors"] if not ignored(e)]
+    report["warnings"] = [w for w in report["warnings"] if not ignored(w)]
+    dropped = before - len(report["errors"]) - len(report["warnings"])
+    if dropped:
+        try:
+            shown = str(baseline.relative_to(root))
+        except ValueError:
+            shown = str(baseline)
+        report["baseline"] = {"file": shown, "ignored": dropped}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("root", type=Path, help="mockups root directory")
     parser.add_argument("--round", dest="round_dir", type=Path, help="one dated round to check strictly")
     parser.add_argument("--budget-mb", type=float, default=50.0, help="soft size budget for the root (default 50)")
+    parser.add_argument(
+        "--baseline",
+        type=Path,
+        default=None,
+        help="round paths to leave out of the report (default: <root>/.check-baseline when present)",
+    )
     parser.add_argument("--json", action="store_true", help="print JSON report")
     args = parser.parse_args()
 
@@ -405,6 +444,15 @@ def main() -> int:
     if not root.exists():
         print(f"error: mockups root not found: {root}", file=sys.stderr)
         return 2
+    baseline = args.baseline
+    if baseline is None:
+        candidate = root / ".check-baseline"
+        baseline = candidate if candidate.exists() else None
+    if baseline is not None:
+        baseline = baseline.resolve()
+        if not baseline.exists():
+            print(f"error: baseline not found: {baseline}", file=sys.stderr)
+            return 2
     if round_dir is not None and not round_dir.exists():
         print(f"error: round directory not found: {round_dir}", file=sys.stderr)
         return 2
@@ -416,6 +464,8 @@ def main() -> int:
             return 2
 
     report = check_tree(root, round_dir, args.budget_mb)
+    if baseline is not None:
+        apply_baseline(report, baseline, root)
     if args.json:
         print(json.dumps(report, indent=2))
     else:
