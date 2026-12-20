@@ -129,6 +129,7 @@ tasks:
   check:
     desc: Pre-commit gate (lint, typecheck, tests)
     cmds:
+      - task: mockups:check
       - task: web:lint
       - task: web:typecheck
       - task: web:test
@@ -161,3 +162,36 @@ tasks:
     desc: Audit JS dependencies against registry advisories (high severity and up)
     cmds:
       - cd web && pnpm audit --audit-level high
+
+  mockups:check:
+    desc: Static-check the mockup rounds changed against the base ref (ALL=1 checks every round; BASE=<ref> overrides)
+    silent: true
+    cmds:
+      - |
+        set -eu
+        checker=mockups/_shared/v1/check_mockups.py
+        [ -f "$checker" ] || { echo "missing $checker" >&2; exit 1; }
+        all=${ALL:-}
+        base=${BASE:-}
+        if [ -n "$all" ]; then
+          exec python3 "$checker" mockups
+        fi
+        if [ -z "$base" ]; then
+          for candidate in origin/HEAD origin/main origin/master; do
+            if git rev-parse --verify -q "$candidate" >/dev/null; then base=$candidate; break; fi
+          done
+        fi
+        if [ -z "$base" ]; then
+          echo "mockups: no base ref; skipping (set BASE=<ref> or ALL=1)"
+          exit 0
+        fi
+        merge=$(git merge-base HEAD "$base" 2>/dev/null || echo "$base")
+        rounds=$(git diff --name-only "$merge"...HEAD -- mockups | grep -oE '^mockups/[^/]+/[0-9]{4}-[0-9]{2}-[0-9]{2}' | sort -u || true)
+        if [ -z "$rounds" ]; then echo "mockups: no changed rounds vs $base"; exit 0; fi
+        rc=0
+        for round in $rounds; do
+          [ -d "$round" ] || continue
+          echo "== $round"
+          python3 "$checker" mockups --round "$round" || rc=1
+        done
+        exit $rc
