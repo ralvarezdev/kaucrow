@@ -96,7 +96,7 @@ version = 2
 
 [[skills]]
   name = "ui-ux-architect"
-  version = "1.5.0"
+  version = "1.8.0"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
