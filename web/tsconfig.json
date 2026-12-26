@@ -12,6 +12,8 @@
     "exactOptionalPropertyTypes": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    // Skip .d.ts checks inside node_modules (faster builds, avoids upstream type drift).
     "skipLibCheck": true,
     "noEmit": true,
     "types": ["vite/client", "node"],
