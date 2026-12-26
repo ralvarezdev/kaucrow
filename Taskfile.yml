@@ -1,7 +1,7 @@
 version: '3'
 
 # Cloudflare credentials live in .env (not versioned), see .env.example.
-dotenv: ['.env']
+dotenv: ['.env.local', '.env']
 
 tasks:
   default:
